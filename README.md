@@ -60,8 +60,6 @@ fireflymit/
 │   │   └── commitlint-config/
 │   ├── scaffold/                     # 工程脚手架 CLI (@fireflymit/scaffold)
 ├── apps/
-│   ├── admin/                     # @fireflymit/admin — Vue 3 后台管理前端
-│   ├── admin-backend/             # FastAPI 后端（Python，不受 pnpm 管理）
 │   ├── playground/                # 开发测试环境 (Vue 3 应用)
 │   └── docs/                      # VitePress 文档站点
 ├── scripts/                       # 构建脚本

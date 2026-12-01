@@ -1,150 +1,100 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+本文件为 Codex（Codex.ai/code）提供在此仓库中工作时的指引。
 
-## Build & Development Commands
+## 构建与开发命令
 
 ```bash
-# Install dependencies (pnpm required)
+# 安装依赖（需要 pnpm）
 pnpm install
 
-# Development
-pnpm dev                    # Run all dev servers via Turbo
-pnpm dev:play               # Run playground dev server only
-pnpm dev:docs               # Run VitePress docs
-pnpm dev:admin              # Run admin frontend (apps/admin)
-pnpm dev:backend            # Run admin backend (FastAPI)
-pnpm dev:full               # Run admin frontend + backend concurrently
+# 开发
+pnpm dev                    # 通过 Turbo 启动所有 dev server
+pnpm dev:play               # 仅启动 playground 开发服务
+pnpm dev:docs               # 启动 VitePress 文档站
 
-# Build
-pnpm build                  # Build all packages via Turbo
-pnpm build:ui               # Build UI components only
-pnpm build:utils            # Build utils only
-pnpm build:commitlint       # Build commitlint config
+# 构建
+pnpm build                  # 通过 Turbo 构建所有包
+pnpm build:ui               # 仅构建 UI 组件库
+pnpm build:utils            # 仅构建 utils
+pnpm build:commitlint       # 构建 commitlint 配置
 
-# Lint & Format
-pnpm lint                   # ESLint check
-pnpm lint:fix               # ESLint auto-fix
-pnpm format                 # Prettier format
+# Lint 与格式化
+pnpm lint                   # ESLint 检查
+pnpm lint:fix               # ESLint 自动修复
+pnpm format                 # Prettier 格式化
 
-# Test (in playground package)
-pnpm test                   # Run vitest
+# 测试（vitest，有测试的包：ui / playground / scaffold）
+pnpm test                   # 通过 Turbo 运行 vitest
 
-# Package-specific commands
-pnpm <cmd> --filter <package>  # Run cmd for specific package
+# 针对单个包执行命令
+pnpm <cmd> --filter <package>  # 为指定包执行命令
 pnpm dev --filter @fireflymit/ui
 ```
 
-## Architecture Overview
+## 架构说明
 
-**Monorepo Structure** (pnpm workspaces + Turborepo)
+**Monorepo 结构**（pnpm workspaces + Turborepo）
 
 ```
 fireflymit/
 ├── apps/
-│   ├── admin/                  # @fireflymit/admin — Vue 3 admin (fastapi-admin frontend)
-│   ├── admin-backend/          # FastAPI backend (Python, not managed by pnpm)
-│   ├── playground/            # Vue 3 app for testing components
-│   └── docs/                  # VitePress documentation site
+│   ├── playground/             # 用于测试组件的 Vue 3 应用
+│   └── docs/                   # VitePress 文档站
 ├── packages/
-│   ├── ui/                    # Vue 3 UI component library (Element Plus based)
-│   ├── utils/                 # Utility functions library
-│   ├── hooks/                 # Vue composables
-│   ├── uno-preset/            # UnoCSS preset
-│   └── lint-configs/          # Shared lint configs (eslint, prettier, stylelint, typescript, commitlint)
-├── docker/                    # Docker Compose + Nginx + Dockerfile (部署用)
-├── deploy.sh / deploy.bat     # 部署脚本
-└── turbo.json                 # Turborepo pipeline config
+│   ├── ui/                     # @fireflymit/ui — Vue 3 组件库（基于 Element Plus，vite build）
+│   ├── hooks/                  # @fireflymit/hooks — composables 与指令（unbuild）
+│   ├── utils/                  # @fireflymit/utils — 工具函数库（unbuild）
+│   ├── uno-preset/             # @fireflymit/uno-preset — UnoCSS 预设（unbuild）
+│   ├── scaffold/               # @fireflymit/scaffold — 工程化脚手架 `firefly` CLI
+│   └── lint-configs/           # 5 个独立发布的配置包
+│       ├── eslint-config/      # @fireflymit/eslint-config（antfu 风格）
+│       ├── prettier-config/    # @fireflymit/prettier-config
+│       ├── stylelint-config/   # @fireflymit/stylelint-config
+│       ├── typescript-config/  # @fireflymit/typescript-config（packages/ui 等通过 extends 引用）
+│       └── commitlint-config/  # @fireflymit/commitlint-config
+├── scripts/                    # 一次性维护脚本（rename-package、reset-trial）
+└── turbo.json                  # Turborepo 流水线配置
 ```
 
-**Tech Stack**
+**技术栈**
 
 - Vue 3 + TypeScript
-- Element Plus (UI foundation)
-- UnoCSS (atomic CSS)
-- Vitest (testing)
-- Vite (build)
-- ESLint (antfu config) + Prettier + Stylelint
+- Element Plus（UI 基础）
+- UnoCSS（原子化 CSS，由 `@fireflymit/uno-preset` 提供主题令牌）
+- Vitest（测试，测试位于 `ui` / `playground` / `scaffold`）
+- Vite（应用与 ui 构建）+ unbuild（库包构建）
+- Turborepo（任务编排）
+- VitePress（文档站）
+- ESLint（antfu 配置）+ Prettier + Stylelint + Commitlint
 
-**Package Exports**
+**包导出**
 
-- `@fireflymit/ui` - Main UI component library
-- `@fireflymit/hooks` - Vue composables and directives
-- `@fireflymit/utils` - Utility functions (array, date, dom, random, string, tools, url)
-- `@fireflymit/uno-preset` - UnoCSS preset
+- `@fireflymit/ui` - 主 UI 组件库（15 个组件：ProForm、ProTable、SearchBar、DialogForm、DrawerForm、Upload、DragVerify、Avatar、Badge、Banner 等）
+- `@fireflymit/hooks` - Vue composables（`useChildren`、`useCompRef`、`useLockScroll`）与指令（`vClickOutside`、`vCopy`、`vDebounce`、`vThrottle`、`vLazyLoad`、`vLongpress`、`vRipple`、`vEmoji`、`vInput`）
+- `@fireflymit/utils` - 工具函数（`array`、`date`、`dev`、`dom`、`string`、`tools`、`validate`）
+- `@fireflymit/uno-preset` - 与 Element Plus 对齐设计令牌的 UnoCSS 预设
+- `@fireflymit/scaffold` - `firefly` CLI（`init` / `apply`），内置 `basic` / `node-lib` / `vue-monorepo` 三套模板
+- `@fireflymit/*-config` - 共享的 ESLint / Prettier / Stylelint / TypeScript / Commitlint 配置
 
-**Path Aliases** (from root tsconfig.json)
+**包依赖关系**
+
+```
+ui ──> hooks, utils          （element-plus / vue / @vueuse/core 为 peerDependencies）
+scaffold                     独立 CLI
+*-config                     独立，通过 extends/require 消费
+apps/* ──> ui, hooks, utils, uno-preset
+```
+
+**路径别名**（来自根 tsconfig.json）
 
 - `@ffm/*` → `packages/*`
 - `@ffm/ui/*` → `packages/ui/src/*`
+- `@fireflymit/ui`、`@fireflymit/hooks`、`@fireflymit/uno-preset`（及 `/*`）→ 对应包的 `src/`，便于在 monorepo 内直接引用源码
 
-**Key Conventions**
+**关键约定**
 
-- All packages use `unbuild` or `vite build` for ESM output
-- Components use `.vue` SFC format with TypeScript
-- Lint-staged runs ESLint on pre-commit hooks
-- Commit messages follow conventional commits (commitlint)
-
-## Upstream Sync (fastapi-admin)
-
-`apps/admin` 和 `apps/admin-backend` 来源于 [fastapiadmin/FastapiAdmin](https://github.com/fastapiadmin/FastapiAdmin)（原始上游通过 `upstream` remote 配置）。
-
-### 目录映射
-
-| 原始上游 (FastapiAdmin) | fireflymit |
-|---|---|
-| `frontend/web/` | `apps/admin/` |
-| `backend/` | `apps/admin-backend/` |
-| `docker/` | `docker/` |
-
-### 如何判断上游是否有更新
-
-```bash
-# 1. 拉取上游最新（上游分支是 master）
-git fetch upstream master
-
-# 2. 查看上游领先当前 HEAD 的提交数（有输出 = 有更新）
-git log HEAD..upstream/master --oneline
-
-# 3. 查看上游更新涉及哪些目录
-git diff HEAD...upstream/master --stat
-```
-
-没有输出说明已是最新，无需同步。
-
-### 当前同步状态
-
-上游 `1966c53d` (2026-06-28)，已合并至 `8c9aaf5` (2026-07-02)。
-
-
-### 同步工作流
-
-```bash
-# 1. 拉取上游最新（注意上游默认分支是 master，不是 main）
-git fetch upstream master
-
-# 2. 查看上游整体变更
-git diff HEAD...upstream/master --stat
-
-# 3. 查看前端变更（目录映射：frontend/web → apps/admin）
-git diff HEAD...upstream/master -- frontend/web/
-
-# 4. 查看后端变更
-git diff HEAD...upstream/master -- backend/
-
-# 5. 选择性合并某个文件
-git show upstream/master:frontend/web/src/components/xxx.vue > /tmp/upstream.vue
-# 手动对比 /tmp/upstream.vue 和 apps/admin/src/components/xxx.vue
-```
-
-### 冲突注意
-
-以下文件已做 fireflymit 定制，同步时需要手动处理，**不能直接覆盖**：
-
-| 文件 | 定制内容 |
-|---|---|
-| `apps/admin/package.json` | 包名 `@fireflymit/admin`，移除了 engines/packageManager/pnpm.overrides |
-| `apps/admin/vite.config.ts` | alova AutoImport，Vite v8 兼容修复 |
-| `apps/admin/.npmrc` | 不影响 |
-
-- `@fireflymit/ui` 保持使用已发布版本（`^0.1.3`），不改为 `workspace:*`
+- 库包使用 `unbuild`；`@fireflymit/ui` 使用 `vite build` 输出 ESM
+- 组件使用带 TypeScript 的 `.vue` SFC 格式
+- Lint-staged 在 pre-commit 钩子上运行 ESLint
+- 提交信息遵循 conventional commits（由 commitlint 校验）

@@ -4,8 +4,6 @@ title: 部署
 
 # 部署
 
-本页记录仓库里实际存在的部署方式：文档站走 GitHub Pages，后端与配套服务提供 Docker 相关文件与脚本。
-
 ## 文档站（GitHub Pages）
 
 发布流程由 `.github/workflows/deploy.yml` 定义：
@@ -33,29 +31,3 @@ pnpm install --frozen-lockfile
 pnpm build:docs
 pnpm preview:docs
 ```
-
-## Docker 部署
-
-仓库中与 Docker 部署相关的文件：
-
-| 文件                                 | 作用                                                                                                                          |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `docker/backend/Dockerfile`          | 后端镜像：`python:3.12-slim`，安装 `apps/admin-backend/requirements.txt`，`EXPOSE 8001`，启动 `python main.py run --env=prod` |
-| `docker/docker-compose-example.yaml` | Compose 编排示例，包含 `mysql`、`redis`、`backend`、`nginx` 四个服务                                                          |
-| `docker/nginx/nginx.conf`            | Nginx 配置                                                                                                                    |
-| `docker/.env`                        | 部署环境变量                                                                                                                  |
-| `deploy.sh` / `deploy.bat`           | 根目录部署脚本                                                                                                                |
-
-`deploy.sh` 支持的子命令（见脚本 `case` 分支）：`start`、`stop`、`restart`、`logs`、`verify`、`clean`。
-
-```bash
-./deploy.sh              # 完整部署
-./deploy.sh start        # 启动容器
-./deploy.sh stop         # 停止容器
-./deploy.sh logs         # 查看容器日志
-./deploy.sh verify       # 验证部署状态
-```
-
-::: warning 待确认
-`deploy.sh` 在 `docker/` 目录执行 `docker compose`，但仓库里只有 `docker-compose-example.yaml`，没有 `docker-compose.yaml`；脚本在缺少 `docker/.env` 时会尝试复制 `docker/.env.example`，而仓库里也没有这个示例文件。直接运行前需要先补齐这两个文件（可从示例改编），具体参数见仓库 `docker/README.md`。
-:::

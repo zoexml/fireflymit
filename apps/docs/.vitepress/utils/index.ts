@@ -109,6 +109,6 @@ export const sidebar = generateSidebar([
     useTitleFromFrontmatter: true,
     includeRootIndexFile: true,
     collapsed: false,
-    manualSortFileNameByPriority: ['index', 'development', 'backend', 'deployment', 'contract'],
+    manualSortFileNameByPriority: ['index', 'deployment'],
   },
 ])
