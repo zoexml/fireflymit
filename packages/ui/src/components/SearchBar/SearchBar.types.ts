@@ -1,72 +1,9 @@
-import type { Component, VNode } from 'vue'
-import {
-  ElCascader,
-  ElCheckbox,
-  ElCheckboxGroup,
-  ElDatePicker,
-  ElInput,
-  ElInputNumber,
-  ElRadioGroup,
-  ElRate,
-  ElSelect,
-  ElSlider,
-  ElSwitch,
-  ElTimePicker,
-  ElTimeSelect,
-  ElTreeSelect,
-} from 'element-plus'
+import type { FormItem, SanitizeOutputOptions } from '~/_utils/form-helpers'
 
-export const componentMap: Record<string, Component> = {
-  input: ElInput,
-  inputTag: ElInputNumber,
-  number: ElInputNumber,
-  select: ElSelect,
-  switch: ElSwitch,
-  checkbox: ElCheckbox,
-  checkboxgroup: ElCheckboxGroup,
-  radiogroup: ElRadioGroup,
-  date: ElDatePicker,
-  daterange: ElDatePicker,
-  datetime: ElDatePicker,
-  datetimerange: ElDatePicker,
-  rate: ElRate,
-  slider: ElSlider,
-  cascader: ElCascader,
-  timepicker: ElTimePicker,
-  timeselect: ElTimeSelect,
-  treeselect: ElTreeSelect,
-} as const
+export type { SanitizeOutputOptions } from '~/_utils/form-helpers'
 
-export type ComponentMapKey = keyof typeof componentMap
+export type SearchFormItem = FormItem
 
-// 表单项配置
-export interface SearchFormItem {
-  /** 表单项的唯一标识 */
-  key: string
-  /** 表单项的标签文本或自定义渲染函数 */
-  label: string | (() => VNode) | Component
-  /** 表单项标签的宽度，会覆盖 Form 的 labelWidth */
-  labelWidth?: string | number
-  /** 表单项类型，支持预定义的组件类型 */
-  type?: ComponentMapKey | string
-  /** 自定义渲染函数或组件，用于渲染自定义组件（优先级高于 type） */
-  render?: (() => VNode) | Component
-  /** 是否隐藏该表单项 */
-  hidden?: boolean
-  /** 表单项占据的列宽，基于24格栅格系统 */
-  span?: number
-  /** 选项数据，用于 select、checkbox-group、radio-group 等 */
-  options?: Record<string, any>
-  /** 传递给表单项组件的属性 */
-  props?: Record<string, any>
-  /** 表单项的插槽配置 */
-  slots?: Record<string, (() => any) | undefined>
-  /** 表单项的占位符文本 */
-  placeholder?: string
-  /** 更多属性配置请参考 ElementPlus 官方文档 */
-}
-
-// 表单配置
 export interface SearchBarProps {
   /** 表单项配置数组 */
   items?: SearchFormItem[]
@@ -102,21 +39,6 @@ export interface SearchBarProps {
   resetText?: string
   /** 搜索按钮文本 */
   searchText?: string
-}
-
-export interface SanitizeOutputOptions {
-  /** 移除空字符串 */
-  removeEmptyString: boolean
-  /** 移除空数组 */
-  removeEmptyArray: boolean
-  /** 移除清洗后为空的对象 */
-  removeEmptyObject: boolean
-  /** 移除空富文本占位内容，如 <p><br></p> */
-  removeEmptyRichText: boolean
-  /** 保留数字 0 这类有效筛选值 */
-  keepZero: boolean
-  /** 保留 false 这类有效筛选值 */
-  keepFalse: boolean
 }
 
 export interface SearchBarEmits {

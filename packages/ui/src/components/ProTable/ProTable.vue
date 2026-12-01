@@ -17,7 +17,7 @@ import {
   ElTooltip,
 } from 'element-plus'
 import { computed, defineComponent, h, shallowRef, useAttrs, useSlots, watch } from 'vue'
-import { createNamespace } from '~/_utils'
+import { createNamespace, toCssLength } from '~/_utils'
 import SvgIcon from '../SvgIcon/SvgIcon.vue'
 import { proTableProps } from './ProTable.types'
 import {
@@ -227,11 +227,6 @@ const paginationProps = computed(() => {
     layout: normalizePaginationLayout(layout),
   }
 })
-
-const toCssLength = (value: string | number | undefined) => {
-  if (typeof value === 'number') return `${value}px`
-  return value
-}
 
 const rootStyle = computed(() => ({
   height: toCssLength(props.height),

@@ -1,9 +1,5 @@
 export type DragVerifyWidth = number | string
 
-export const toCssLength = (value: DragVerifyWidth): string => {
-  return typeof value === 'number' ? `${value}px` : value
-}
-
 export const getDragTrackWidth = (width: DragVerifyWidth, element?: HTMLElement | null): number => {
   if (typeof width === 'number') return width
 

@@ -2,10 +2,10 @@
 import type { ShallowRef } from 'vue'
 
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
-import { createNamespace } from '~/_utils'
+import { createNamespace, toCssLength } from '~/_utils'
 import SvgIcon from '../SvgIcon/SvgIcon.vue'
 import { dragVerifyProps } from './DragVerify.types'
-import { getDragLimit, getDragTrackWidth, toCssLength } from './DragVerify.utils'
+import { getDragLimit, getDragTrackWidth } from './DragVerify.utils'
 
 defineOptions({ name: 'DragVerify' })
 

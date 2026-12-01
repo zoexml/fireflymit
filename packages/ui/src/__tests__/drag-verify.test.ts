@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { toCssLength } from '../_utils/css'
 import { dragVerifyProps } from '../components/DragVerify/DragVerify.types'
-import { getDragTrackWidth, toCssLength } from '../components/DragVerify/DragVerify.utils'
+import { getDragTrackWidth } from '../components/DragVerify/DragVerify.utils'
 
 describe('drag verify sizing', () => {
   it('accepts percentage widths', () => {
