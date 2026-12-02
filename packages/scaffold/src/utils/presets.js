@@ -17,7 +17,7 @@
 
 export const CONFIGS = {
   'eslint': { label: 'ESLint', description: '@fireflymit/eslint-config', requires: ['typescript'] },
-  'prettier': { label: 'Prettier', description: '@fireflymit/prettier-config' },
+  'prettier': { label: 'Prettier', description: 'Prettier 格式化配置' },
   'typescript': { label: 'TypeScript', description: '@fireflymit/typescript-config' },
   'stylelint': { label: 'Stylelint', description: '@fireflymit/stylelint-config' },
   'commitlint': { label: 'CommitLint', description: '@fireflymit/commitlint-config' },

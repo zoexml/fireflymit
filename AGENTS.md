@@ -19,10 +19,9 @@ pnpm build:ui               # 仅构建 UI 组件库
 pnpm build:utils            # 仅构建 utils
 pnpm build:commitlint       # 构建 commitlint 配置
 
-# Lint 与格式化
+# Lint 与格式化（格式化统一由 ESLint 负责）
 pnpm lint                   # ESLint 检查
 pnpm lint:fix               # ESLint 自动修复
-pnpm format                 # Prettier 格式化
 
 # 测试（vitest，有测试的包：ui / playground / scaffold）
 pnpm test                   # 通过 Turbo 运行 vitest
@@ -47,9 +46,8 @@ fireflymit/
 │   ├── utils/                  # @fireflymit/utils — 工具函数库（unbuild）
 │   ├── uno-preset/             # @fireflymit/uno-preset — UnoCSS 预设（unbuild）
 │   ├── scaffold/               # @fireflymit/scaffold — 工程化脚手架 `firefly` CLI
-│   └── lint-configs/           # 5 个独立发布的配置包
-│       ├── eslint-config/      # @fireflymit/eslint-config（antfu 风格）
-│       ├── prettier-config/    # @fireflymit/prettier-config
+│   └── lint-configs/           # 4 个独立配置包（eslint-config 发布，其余 private）
+│       ├── eslint-config/      # @fireflymit/eslint-config（antfu 风格，可对外发布）
 │       ├── stylelint-config/   # @fireflymit/stylelint-config
 │       ├── typescript-config/  # @fireflymit/typescript-config（packages/ui 等通过 extends 引用）
 │       └── commitlint-config/  # @fireflymit/commitlint-config
@@ -66,7 +64,7 @@ fireflymit/
 - Vite（应用与 ui 构建）+ unbuild（库包构建）
 - Turborepo（任务编排）
 - VitePress（文档站）
-- ESLint（antfu 配置）+ Prettier + Stylelint + Commitlint
+- ESLint（antfu 配置，同时负责格式化）+ Stylelint + Commitlint
 
 **包导出**
 
@@ -75,7 +73,7 @@ fireflymit/
 - `@fireflymit/utils` - 工具函数（`array`、`date`、`dev`、`dom`、`string`、`tools`、`validate`）
 - `@fireflymit/uno-preset` - 与 Element Plus 对齐设计令牌的 UnoCSS 预设
 - `@fireflymit/scaffold` - `firefly` CLI（`init` / `apply`），内置 `basic` / `node-lib` / `vue-monorepo` 三套模板
-- `@fireflymit/*-config` - 共享的 ESLint / Prettier / Stylelint / TypeScript / Commitlint 配置
+- `@fireflymit/*-config` - 共享的 ESLint / Stylelint / TypeScript / Commitlint 配置（不使用独立 Prettier 配置）
 
 **包依赖关系**
 
@@ -96,5 +94,6 @@ apps/* ──> ui, hooks, utils, uno-preset
 
 - 库包使用 `unbuild`；`@fireflymit/ui` 使用 `vite build` 输出 ESM
 - 组件使用带 TypeScript 的 `.vue` SFC 格式
+- 团队 ESLint 规则统一维护在 `packages/lint-configs/eslint-config` 的 `teamRules`，新项目只需 `export default fireflymit()`，不要在项目内重复追加规则
 - Lint-staged 在 pre-commit 钩子上运行 ESLint
 - 提交信息遵循 conventional commits（由 commitlint 校验）

@@ -1,6 +1,6 @@
-import { config } from '@fireflymit/eslint-config'
+import fireflymit from '@fireflymit/eslint-config'
 
-export default config({
+export default fireflymit({
   type: 'node-lib',
   projectName: '{{projectName}}',
 })

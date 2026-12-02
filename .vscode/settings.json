@@ -37,7 +37,7 @@
     "*.tsx": "$(capture).test.ts, $(capture).test.tsx, $(capture).spec.ts, $(capture).spec.tsx,$(capture).d.ts",
     "*.env": "$(capture).env.*",
     "package.json": "pnpm-workspace.yaml,.gitattributes,.gitignore,.gitpod.yml,.npmrc,.nvmrc,.browserslistrcß,.git*,.tazerc.json",
-    "eslint.config.js": ".eslintignore,.prettierignore,.stylelintignore,commitlint.config.mjs,.commitlintrc.*,.prettierrc.*,prettier.config.*,stylelint.config.*,.lintstagedrc.mjs,cspell.json"
+    "eslint.config.js": ".eslintignore,.stylelintignore,commitlint.config.mjs,.commitlintrc.*,stylelint.config.*,.lintstagedrc.mjs,cspell.json"
   },
 
   // Enable eslint for all supported languages

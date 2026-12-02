@@ -9,8 +9,8 @@
 - [UnoCSS](https://unocss.dev/) — 原子化 CSS 引擎
 - [Vitest](https://vitest.dev/) — 单元测试
 - [Vite / Rolldown](https://vite.dev/) — 构建工具
-- [antfu ESLint Config](https://github.com/antfu/eslint-config) — 代码规范
-- Prettier + Stylelint — 格式化与样式检查
+- [antfu ESLint Config](https://github.com/antfu/eslint-config) — 代码规范与格式化（无分号风格）
+- Stylelint — 样式检查
 - [Changesets](https://github.com/changesets/changesets) — 版本管理与发包
 
 ## 快速开始
@@ -29,10 +29,9 @@ pnpm build                  # 构建所有 package
 pnpm build:ui               # 仅构建 UI 组件库
 pnpm build:utils            # 仅构建工具库
 
-# 检查 & 格式化
+# 检查 & 格式化（格式化统一由 ESLint 负责）
 pnpm lint                   # ESLint 检查
-pnpm lint:fix               # 自动修复
-pnpm format                 # Prettier 格式化
+pnpm lint:fix               # ESLint 自动修复
 
 # 测试
 pnpm test                   # 运行 Vitest
@@ -54,7 +53,6 @@ fireflymit/
 │   ├── uno-preset/                # UnoCSS 预设 (@fireflymit/uno-preset)
 │   ├── lint-configs/               # 统一 lint 配置
 │   │   ├── eslint-config/
-│   │   ├── prettier-config/
 │   │   ├── stylelint-config/
 │   │   ├── typescript-config/
 │   │   └── commitlint-config/
@@ -124,9 +122,9 @@ import { useLockScroll, vCopy } from '@fireflymit/ui'
 
 项目共享 TypeScript 基础配置 (`base.json`, `vite.json`, `vue.json` 等)。
 
-### @fireflymit/eslint-config / prettier-config / stylelint-config
+### @fireflymit/eslint-config / stylelint-config
 
-项目统一的代码规范配置，基于 [antfu/eslint-config](https://github.com/antfu/eslint-config)。
+项目统一的代码规范配置，基于 [antfu/eslint-config](https://github.com/antfu/eslint-config)。代码格式化由 ESLint 负责，不使用独立 Prettier 配置。
 
 ### @fireflymit/scaffold
 

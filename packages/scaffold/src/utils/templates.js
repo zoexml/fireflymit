@@ -25,7 +25,7 @@ const IF_PATTERN = /\{\{#if[ \t]+([a-z_]\w*)[ \t]*\}\}([\s\S]*?)\{\{\/if\}\}/g
 const UNLESS_PATTERN = /\{\{#unless[ \t]+([a-z_]\w*)[ \t]*\}\}([\s\S]*?)\{\{\/unless\}\}/g
 
 function resolveValue(name, ctx) {
-  if (!Object.prototype.hasOwnProperty.call(ctx, name)) return ''
+  if (!Object.hasOwn(ctx, name)) return ''
   const v = ctx[name]
   if (v === undefined || v === null || v === false || v === '') return ''
   if (Array.isArray(v)) return v.join(', ')
@@ -36,7 +36,7 @@ function substituteVars(input, ctx) {
   return input.replace(VAR_PATTERN, (match, name, fallback) => {
     // hasOwnProperty first so explicit-false values render as '' instead
     // of leaving the placeholder visible.
-    if (Object.prototype.hasOwnProperty.call(ctx, name)) {
+    if (Object.hasOwn(ctx, name)) {
       return resolveValue(name, ctx)
     }
     return fallback !== undefined ? fallback.trim() : match

@@ -10,17 +10,17 @@ fireflymit 是一个 pnpm Monorepo：对外发布前端物料（UI 组件、Hook
 
 ## 仓库结构
 
-| 路径                      | 包名 / 标识                                                            | 说明                                                         |
-| ------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `packages/ui`             | `@fireflymit/ui`                                                       | Vue 3 组件库，基于 Element Plus 封装                         |
-| `packages/utils`          | `@fireflymit/utils`                                                    | 工具函数库（array、date、dev、dom、string、tools、validate） |
-| `packages/hooks`          | `@fireflymit/hooks`                                                    | Vue 组合式函数与自定义指令                                   |
-| `packages/uno-preset`     | `@fireflymit/uno-preset`                                               | UnoCSS 预设                                                  |
-| `packages/lint-configs/*` | `@fireflymit/{eslint,prettier,stylelint,typescript,commitlint}-config` | 共享 lint / 格式化 / TypeScript 配置                         |
-| `packages/scaffold`       | `@fireflymit/scaffold`                                                 | 给项目套团队工程规范的 CLI                                   |
-| `apps/playground`         | `playground`                                                           | 组件开发与调试用应用                                         |
-| `apps/docs`               | `docs`                                                                 | VitePress 文档站（`base: /fireflymit/`）                     |
-| `scripts/`                | —                                                                      | 仓库维护脚本                                                 |
+| 路径                      | 包名 / 标识                                                   | 说明                                                         |
+| ------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------ |
+| `packages/ui`             | `@fireflymit/ui`                                              | Vue 3 组件库，基于 Element Plus 封装                         |
+| `packages/utils`          | `@fireflymit/utils`                                           | 工具函数库（array、date、dev、dom、string、tools、validate） |
+| `packages/hooks`          | `@fireflymit/hooks`                                           | Vue 组合式函数与自定义指令                                   |
+| `packages/uno-preset`     | `@fireflymit/uno-preset`                                      | UnoCSS 预设                                                  |
+| `packages/lint-configs/*` | `@fireflymit/{eslint,stylelint,typescript,commitlint}-config` | 共享 lint / TypeScript 配置（格式化由 ESLint 负责）          |
+| `packages/scaffold`       | `@fireflymit/scaffold`                                        | 给项目套团队工程规范的 CLI                                   |
+| `apps/playground`         | `playground`                                                  | 组件开发与调试用应用                                         |
+| `apps/docs`               | `docs`                                                        | VitePress 文档站（`base: /fireflymit/`）                     |
+| `scripts/`                | —                                                             | 仓库维护脚本                                                 |
 
 工作区定义在 `pnpm-workspace.yaml`（`packages/**`、`apps/*`）；任务编排在 `turbo.json`（`build`、`lint`、`check-types`、`dev`、`test`、`release`）。
 
