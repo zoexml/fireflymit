@@ -9,7 +9,6 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "@fireflymit/commitlint-config",
-    "@fireflymit/stylelint-config",
     "@fireflymit/typescript-config",
     "playground",
     "docs"

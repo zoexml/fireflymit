@@ -17,7 +17,7 @@
 export const CONFIGS = {
   'eslint': { label: 'ESLint', description: '@fireflymit/eslint-config', requires: ['typescript'] },
   'typescript': { label: 'TypeScript', description: '@fireflymit/typescript-config' },
-  'stylelint': { label: 'Stylelint', description: '@fireflymit/stylelint-config' },
+  'stylelint': { label: 'Stylelint', description: 'Stylelint 配置' },
   'commitlint': { label: 'CommitLint', description: '@fireflymit/commitlint-config' },
   'git-hooks': { label: 'Git Hooks', description: 'lint-staged + commit-msg' },
   'turbo': { label: 'Turborepo', description: 'build orchestration' },

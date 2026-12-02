@@ -53,7 +53,6 @@ fireflymit/
 │   ├── uno-preset/                # UnoCSS 预设 (@fireflymit/uno-preset)
 │   ├── lint-configs/               # 统一 lint 配置
 │   │   ├── eslint-config/
-│   │   ├── stylelint-config/
 │   │   ├── typescript-config/
 │   │   └── commitlint-config/
 │   ├── scaffold/                     # 工程脚手架 CLI (@fireflymit/scaffold)
@@ -122,9 +121,9 @@ import { useLockScroll, vCopy } from '@fireflymit/ui'
 
 项目共享 TypeScript 基础配置 (`base.json`, `vite.json`, `vue.json` 等)。
 
-### @fireflymit/eslint-config / stylelint-config
+### @fireflymit/eslint-config
 
-项目统一的代码规范配置，基于 [antfu/eslint-config](https://github.com/antfu/eslint-config)。代码格式化由 ESLint 负责，不使用独立 Prettier 配置。
+项目统一的代码规范配置，基于 [antfu/eslint-config](https://github.com/antfu/eslint-config)。代码格式化由 ESLint 负责，不使用独立 Prettier 配置；样式规则配置在根 `stylelint.config.mjs`，不单独发包。
 
 ### @fireflymit/scaffold
 

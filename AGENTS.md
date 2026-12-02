@@ -47,9 +47,8 @@ fireflymit/
 │   ├── utils/                  # @fireflymit/utils — 工具函数库（unbuild）
 │   ├── uno-preset/             # @fireflymit/uno-preset — UnoCSS 预设（unbuild）
 │   ├── scaffold/               # @fireflymit/scaffold — 工程化脚手架 `firefly` CLI
-│   └── lint-configs/           # 4 个独立配置包（eslint-config 发布，其余 private）
+│   └── lint-configs/           # 3 个独立配置包（eslint-config 发布，其余 private）
 │       ├── eslint-config/      # @fireflymit/eslint-config（antfu 风格，可对外发布）
-│       ├── stylelint-config/   # @fireflymit/stylelint-config
 │       ├── typescript-config/  # @fireflymit/typescript-config（packages/ui 等通过 extends 引用）
 │       └── commitlint-config/  # @fireflymit/commitlint-config
 ├── scripts/                    # 一次性维护脚本（rename-package、reset-trial）
@@ -74,7 +73,7 @@ fireflymit/
 - `@fireflymit/utils` - 工具函数（`array`、`date`、`dev`、`dom`、`string`、`tools`、`validate`）
 - `@fireflymit/uno-preset` - 与 Element Plus 对齐设计令牌的 UnoCSS 预设
 - `@fireflymit/scaffold` - `firefly` CLI（`init` / `apply`），内置 `basic` / `node-lib` / `vue-monorepo` 三套模板
-- `@fireflymit/*-config` - 共享的 ESLint / Stylelint / TypeScript / Commitlint 配置（不使用独立 Prettier 配置）
+- `@fireflymit/*-config` - 共享的 ESLint / TypeScript / Commitlint 配置（Stylelint 与 Prettier 均不单独发包，配置在本仓库根文件）
 
 **包依赖关系**
 
