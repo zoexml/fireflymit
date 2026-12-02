@@ -1,7 +1,7 @@
 {
   "name": "@fireflymit/eslint-config",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Fireflymit ESLint config, based on @antfu/eslint-config",
   "license": "MIT",
   "exports": {
