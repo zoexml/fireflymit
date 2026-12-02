@@ -7,8 +7,16 @@ packages:
 # - spawndamnit 锁定 cross-spawn 7.0.6（GHSA-ghv9-86vm-4v8m）
 # - vitepress 1.6.x 锁定 vite ^5，文档站改用 vite 6 安全版
 # 只覆盖低于修复版的请求，已满足安全版本的依赖（含未来的更高版本）不受影响
+# 依赖告警清零（2026-12）：同大版本内的低/中危修复，上游声明范围本身允许这些版本
 overrides:
+  '@babel/core@<7.29.6': 7.29.6
+  colord@<2.9.4: 2.9.4
   cross-spawn@<7.1.0: 7.1.2
+  # esbuild 0.27.x 来自 Vite 的可选 peer 链（低危），锁到修复版；unbuild/mkdist 用的 0.25.x 不匹配
+  esbuild@>=0.27.3 <0.28.1: 0.28.1
+  katex@<0.18.2: 0.18.2
+  postcss-selector-parser@<7.1.6: 7.1.6
+  terser@<5.51.3: 5.51.3
   tinypool@<2.2.0: 2.2.0
   vitepress@1>vite: 6.4.6
 
