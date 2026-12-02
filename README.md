@@ -180,14 +180,13 @@ pnpm deps:update              # 交互式更新依赖
 
 ## 版本发布
 
-项目使用 Changesets 管理版本和 changelog：
+项目使用 Changesets 管理版本和 changelog，合并到 `main` 后由 GitHub Actions 发布到 npm（trusted publishing + provenance）：
 
 ```bash
-pnpm changeset                # 创建变更描述
-pnpm changeset:version        # 生成版本号和 changelog
-pnpm build                    # 重新构建
-# 发布到 npm
+pnpm changeset:add            # 创建变更描述
 ```
+
+完整流程（含新包首发、trusted publisher 配置、provenance 要求与常见错误）见文档站：<https://zoexml.github.io/fireflymit/project/release>。
 
 ## 项目打包格式说明
 
