@@ -65,6 +65,16 @@ describe('render()', () => {
     expect(render(tpl, { name: 'foo', monorepo: false }))
       .toBe('name: foo\n')
   })
+
+  it('treats a null context as empty data', () => {
+    expect(render('hello {{name}}', null)).toBe('hello {{name}}')
+    expect(render('{{#if monorepo}}workspaces{{/if}}', null)).toBe('')
+  })
+
+  it.each(['plain text', 42, true, ['a', 'b']])('treats non-object context %o as empty data', (ctx) => {
+    expect(render('hello {{name}}', ctx)).toBe('hello {{name}}')
+    expect(render('{{#if monorepo}}workspaces{{/if}}', ctx)).toBe('')
+  })
 })
 
 describe('renderFile()', () => {
@@ -78,6 +88,18 @@ describe('renderFile()', () => {
 
     expect(readFileSync(dst, 'utf-8')).toBe('hello world')
     expect(result.bytes).toBe('hello world'.length)
+
+    rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('accepts a null context', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'scaffold-test-'))
+    const src = join(dir, 'src.tpl')
+    const dst = join(dir, 'out.txt')
+    writeFileSync(src, 'hello {{name}}', 'utf-8')
+
+    expect(() => renderFile(src, dst, null)).not.toThrow()
+    expect(readFileSync(dst, 'utf-8')).toBe('hello {{name}}')
 
     rmSync(dir, { recursive: true, force: true })
   })

@@ -86,3 +86,48 @@ describe('pro table helpers', () => {
     })
   })
 })
+
+const DEFAULT_COLUMNS_STATE = { age: { show: true } }
+
+function loadWithStoredValue(storedValue: string | null) {
+  const originWindow = globalThis.window
+
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: {
+      localStorage: {
+        getItem: () => storedValue,
+        setItem: () => {},
+      },
+    },
+  })
+
+  try {
+    return loadColumnsState({
+      defaultValue: DEFAULT_COLUMNS_STATE,
+      persistenceKey: 'pro-table-columns',
+    })
+  } finally {
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: originWindow,
+    })
+  }
+}
+
+describe('loadColumnsState shape validation', () => {
+  it('merges a plain-object stored value', () => {
+    expect(loadWithStoredValue(JSON.stringify({ name: { show: false } }))).toEqual({
+      age: { show: true },
+      name: { show: false },
+    })
+  })
+
+  it.each([
+    JSON.stringify([{ name: { show: false } }]),
+    JSON.stringify('nope'),
+    JSON.stringify(null),
+  ])('falls back to defaults for stored value %s', (storedValue) => {
+    expect(loadWithStoredValue(storedValue)).toEqual({ age: { show: true } })
+  })
+})
