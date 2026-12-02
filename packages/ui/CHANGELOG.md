@@ -1,5 +1,13 @@
 # @fireflymit/ui
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [c260644]
+  - @fireflymit/utils@0.0.4
+  - @fireflymit/hooks@0.0.3
+
 ## 0.1.3
 
 ### Patch Changes
