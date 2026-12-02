@@ -4,6 +4,11 @@
   "version": "0.1.0",
   "description": "Fireflymit ESLint config, based on @antfu/eslint-config",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zoexml/fireflymit.git",
+    "directory": "packages/lint-configs/eslint-config"
+  },
   "exports": {
     ".": {
       "types": "./index.d.mts",
