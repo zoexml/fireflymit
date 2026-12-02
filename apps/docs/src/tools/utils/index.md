@@ -1,3 +1,7 @@
+---
+title: 工具函数
+---
+
 # 工具函数
 
 `@fireflymit/utils` 是轻量工具函数库，支持 Tree Shaking。已通过 `@fireflymit/ui` 再导出，安装 UI 包即可直接使用。

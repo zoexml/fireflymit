@@ -6,8 +6,20 @@ export const nav = [
   {
     text: '物料库',
     items: [
-      { text: '工具', link: '/tools/start/installation' },
-      { text: '组件文档', link: '/ui/' },
+      {
+        text: '组件文档',
+        link: '/ui/',
+      },
+      {
+        text: '工具',
+        items: [
+          { text: '安装', link: '/tools/start/installation' },
+          { text: 'Hooks', link: '/tools/hooks/hooks' },
+          { text: '指令', link: '/tools/hooks/directives' },
+          { text: '工具函数', link: '/tools/utils/' },
+          { text: '插件', link: '/tools/plugins/' },
+        ],
+      },
       { text: '开发手册', link: '/standard/guide/name' },
     ],
   },
@@ -21,7 +33,6 @@ export const nav = [
           { text: 'Vue 3 文档', link: 'https://cn.vuejs.org/' },
           { text: 'Vue Router', link: 'https://router.vuejs.org/zh/' },
           { text: 'VueUse', link: 'https://vueuse.org/' },
-          { text: 'Pinia', link: 'https://pinia.vuejs.org/zh/' },
         ],
       },
       {
@@ -36,7 +47,6 @@ export const nav = [
       {
         text: 'UI & 样式',
         items: [
-          { text: 'fireflymit 组件文档', link: '/ui/' },
           { text: 'Element Plus', link: 'https://element-plus.org/zh-CN/' },
           { text: 'UnoCSS', link: 'https://unocss.dev/' },
         ],
@@ -52,6 +62,7 @@ export const sidebar = generateSidebar([
     scanStartPath: 'tools',
     resolvePath: '/tools/',
     useTitleFromFrontmatter: true,
+    includeFolderIndexFile: true,
     manualSortFileNameByPriority: ['start', 'hooks', 'utils', 'plugins'],
     collapsed: false,
   },
