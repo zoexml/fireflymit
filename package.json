@@ -51,7 +51,7 @@
     "changeset:add": "changeset",
     "changeset:version": "changeset version",
     "ci:version": "changeset version",
-    "release": "pnpm build:packages && changeset publish",
+    "release": "pnpm build:packages && changeset publish --no-git-tag",
     "deps:update": "pnpm update -r --latest",
     "deps:check": "pnpm outdated -r",
     "rename-pkg": "bash ./scripts/rename-package.sh",
