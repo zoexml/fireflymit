@@ -17,7 +17,7 @@ export default {
       // https://vitepress.dev/guide/extending-default-theme#layout-slots
     })
   },
-  enhanceApp({ app, router, siteData }) {
+  enhanceApp({ app }) {
     // 全局注册组件演示容器，页面里直接写 <Demo name="..." />
     app.component('Demo', Demo)
     // SSG 下 Element Plus 的 id / zIndex 需要固定起点，否则水合时 id 对不上

@@ -25,8 +25,6 @@ export const teamRules = {
   'vue/attribute-hyphenation': 'off',
   // 不强制显式函数返回类型
   'ts/explicit-function-return-type': 'off',
-  // 未使用变量由 TS/编辑器提示，不在 lint 中强制
-  'unused-imports/no-unused-vars': 'off',
   // 该规则强制写入 pnpm 行为设置（shellEmulator / trustPolicy 等），会改变包管理器行为，暂不启用
   'pnpm/yaml-enforce-settings': 'off',
 }
