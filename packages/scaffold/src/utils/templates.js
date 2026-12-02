@@ -55,8 +55,14 @@ function processConditionals(input, ctx) {
     })
 }
 
+function normalizeContext(ctx) {
+  // 只有普通对象作为模板数据；null/undefined 及其他类型一律当空数据
+  return ctx !== null && typeof ctx === 'object' && !Array.isArray(ctx) ? ctx : {}
+}
+
 export function render(template, ctx = {}) {
-  return substituteVars(processConditionals(template, ctx), ctx)
+  const context = normalizeContext(ctx)
+  return substituteVars(processConditionals(template, context), context)
 }
 
 export function renderFile(sourcePath, targetPath, ctx = {}) {

@@ -92,6 +92,13 @@ export const getColumnProps = (column: ProTableColumn) => {
 
 const isBrowser = () => typeof window !== 'undefined'
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false
+
+  const prototype = Object.getPrototypeOf(value)
+  return prototype === Object.prototype || prototype === null
+}
+
 export const getColumnsStateStorage = (
   persistenceType: ProTableColumnsState['persistenceType'] = 'localStorage',
 ): Storage | undefined => {
@@ -116,10 +123,10 @@ export const loadColumnsState = (
   if (!storedValue) return { ...defaultValue }
 
   try {
-    return {
-      ...defaultValue,
-      ...JSON.parse(storedValue),
-    }
+    const parsed = JSON.parse(storedValue)
+    if (!isPlainObject(parsed)) return { ...defaultValue }
+
+    return { ...defaultValue, ...(parsed as ProTableColumnsStateMap) }
   } catch {
     return { ...defaultValue }
   }
