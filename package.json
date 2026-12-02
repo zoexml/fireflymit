@@ -37,7 +37,6 @@
     "build:packages": "turbo run build --filter=@fireflymit/hooks --filter=@fireflymit/utils --filter=@fireflymit/uno-preset --filter=@fireflymit/ui",
     "build:ui": "pnpm --dir packages/ui build",
     "build:utils": "pnpm --dir packages/utils build",
-    "build:commitlint": "pnpm -F @fireflymit/commitlint-config run build",
     "build:docs": "vitepress build apps/docs",
     "preview:docs": "vitepress preview apps/docs",
     "lint": "eslint",

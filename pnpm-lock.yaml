@@ -196,7 +196,7 @@ importers:
         version: 3.5.46(typescript@5.9.3)
 
   packages/lint-configs/commitlint-config:
-    devDependencies:
+    dependencies:
       '@commitlint/cli':
         specifier: ^19.8.1
         version: 19.8.1(@types/node@24.12.2)(typescript@6.0.3)

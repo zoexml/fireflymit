@@ -5,23 +5,18 @@
   "private": true,
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs"
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
     }
   },
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": ["index.d.mts", "index.mjs"],
   "scripts": {
-    "clean": "rimraf .turbo node_modules",
-    "build": "unbuild"
+    "clean": "rimraf .turbo node_modules"
   },
   "peerDependencies": {
     "@commitlint/cli": "^19.8.1"
   },
-  "devDependencies": {
-    "@commitlint/cli": "^19.8.1",
+  "dependencies": {
     "@commitlint/config-conventional": "^19.8.1"
   }
 }

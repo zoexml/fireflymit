@@ -17,7 +17,6 @@ pnpm dev:docs               # 启动 VitePress 文档站
 pnpm build                  # 通过 Turbo 构建所有包
 pnpm build:ui               # 仅构建 UI 组件库
 pnpm build:utils            # 仅构建 utils
-pnpm build:commitlint       # 构建 commitlint 配置
 
 # Lint 与格式化（格式化统一由 ESLint 负责）
 pnpm lint                   # ESLint 检查
