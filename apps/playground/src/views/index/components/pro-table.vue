@@ -20,6 +20,8 @@ interface UserRow {
 
 type ToolbarTool = 'reload' | 'density' | 'setting'
 
+const CITIES = ['上海', '杭州', '深圳', '北京'] as const
+
 const tableRows: UserRow[] = Array.from({ length: 28 }, (_, index) => {
   const id = index + 1
   const enabled = id % 4 !== 0
@@ -30,7 +32,7 @@ const tableRows: UserRow[] = Array.from({ length: 28 }, (_, index) => {
     role: id % 3 === 0 ? '运营' : id % 3 === 1 ? '研发' : '设计',
     status: enabled ? 'enabled' : 'disabled',
     score: 72 + (id % 9) * 3,
-    city: ['上海', '杭州', '深圳', '北京'][index % 4],
+    city: CITIES[index % CITIES.length] ?? CITIES[0],
   }
 })
 

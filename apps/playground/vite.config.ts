@@ -20,6 +20,8 @@ const workspaceAliases = workspacePackages.map(packageName => ({
   replacement: resolveRoot(`../../packages/${packageName}/src/index.ts`),
 }))
 
+const fireflyMitResolver = FireflyMitResolver({ prefix: 'F', importStyle: false })
+
 export default defineConfig({
   plugins: [
     Unocss(),
@@ -36,7 +38,7 @@ export default defineConfig({
       imports: ['vue', VueRouterAutoImports],
       resolvers: [
         ElementPlusResolver(),
-        FireflyMitResolver({ prefix: 'F', importStyle: false }),
+        fireflyMitResolver,
       ],
       dts: './src/types/auto-import.d.ts',
       dirs: ['./src/composables/**'],
@@ -44,7 +46,7 @@ export default defineConfig({
     Components({
       resolvers: [
         ElementPlusResolver(),
-        FireflyMitResolver({ prefix: 'F', importStyle: false }),
+        fireflyMitResolver,
       ],
       dts: './src/types/components.d.ts',
       dirs: ['./src/components/**'],
@@ -56,6 +58,11 @@ export default defineConfig({
       { find: '@', replacement: resolveRoot('./src') },
       { find: '~', replacement: resolveRoot('../../packages/ui/src') },
       { find: /^@fireflymit\/ui\/resolver$/, replacement: resolveRoot('../../packages/ui/src/resolver.ts') },
+      // resolver 生成的是发布版子路径，playground 将其指向源码，避免加载旧构建声明
+      {
+        find: /^@fireflymit\/ui\/es\/components\/(.+)$/,
+        replacement: `${resolveRoot('../../packages/ui/src/components')}/$1`,
+      },
       ...workspaceAliases,
     ],
   },

@@ -3,6 +3,7 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
+      "@fireflymit/ui/es/components/*": ["../../packages/ui/src/components/*"],
       "~/*": ["../../packages/ui/src/*"],
       "@fireflymit/ui": ["../../packages/ui/src/index.ts"],
       "@fireflymit/hooks": ["../../packages/hooks/src/index.ts"],

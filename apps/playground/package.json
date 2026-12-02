@@ -7,8 +7,9 @@
     "dev": "vite",
     "clean": "rimraf .turbo node_modules dist",
     "test": "vitest run --passWithNoTests",
-    "check-types": "vue-tsc --noEmit --project tsconfig.json",
-    "build": "vue-tsc --noEmit && vite build",
+    "types:generate": "vite build --logLevel error",
+    "check-types": "pnpm types:generate && vue-tsc --noEmit --project tsconfig.json",
+    "build": "pnpm types:generate && vue-tsc --noEmit",
     "preview": "vite preview"
   },
   "dependencies": {

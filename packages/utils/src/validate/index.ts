@@ -32,11 +32,14 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0
 }
 
-export enum PasswordStrength {
-  WEAK = '弱',
-  MEDIUM = '中',
-  STRONG = '强',
-}
+export const PasswordStrength = {
+  WEAK: '弱',
+  MEDIUM: '中',
+  STRONG: '强',
+} as const
+
+// eslint-disable-next-line ts/no-redeclare -- 常量与同名类型合并，保持旧 enum 的用法兼容
+export type PasswordStrength = (typeof PasswordStrength)[keyof typeof PasswordStrength]
 
 /**
  * 去除字符串首尾空格
