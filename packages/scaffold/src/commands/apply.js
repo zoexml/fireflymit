@@ -23,7 +23,7 @@ import { renderFile } from '../utils/templates.js'
 
 const __req = createRequire(import.meta.url)
 const pc = __req('picocolors')
-const { bg, brightBlue, brightGreen, brightYellow, dim, red } = pc
+const { bgGreen, bgYellow, blueBright, dim, greenBright, red, yellowBright } = pc
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const TEMPLATES_DIR = resolve(__dirname, '../../templates')
@@ -87,7 +87,7 @@ export async function applyCommand(target, opts = {}) {
     try {
       await applyConfig(id, abs, ctx)
       applied.push(id)
-      console.log(`  ${bg(16, 168, 8)('✓')} ${CONFIGS[id].label}`)
+      console.log(`  ${bgGreen('✓')} ${CONFIGS[id].label}`)
     } catch (err) {
       failed.push(id)
       console.log(`  ${red('✗')} ${CONFIGS[id].label}: ${err.message}`)
@@ -95,19 +95,19 @@ export async function applyCommand(target, opts = {}) {
   }
 
   // Install deps
-  console.log(`\n${brightBlue('→')} Running pnpm install...`)
+  console.log(`\n${blueBright('→')} Running pnpm install...`)
   try {
     await execa('pnpm', ['install'], { cwd: abs, stdio: 'inherit' })
   } catch {
-    console.log(`${brightYellow('⚠')} pnpm install failed — run ${brightBlue('pnpm install')} manually\n`)
+    console.log(`${yellowBright('⚠')} pnpm install failed — run ${blueBright('pnpm install')} manually\n`)
   }
 
   // Summary
   console.log()
   if (failed.length === 0) {
-    console.log(`${bg(16, 168, 8)(brightGreen(` ✓ Applied ${applied.length} config(s)`))}`)
+    console.log(`${bgGreen(greenBright(` ✓ Applied ${applied.length} config(s)`))}`)
   } else {
-    console.log(`${bg(220, 161, 38)(brightGreen(` ✓ Applied ${applied.length}, failed ${failed.length}`))}`)
+    console.log(`${bgYellow(greenBright(` ✓ Applied ${applied.length}, failed ${failed.length}`))}`)
     console.log(`${dim('  Failed:')} ${failed.join(', ')}`)
   }
   console.log()

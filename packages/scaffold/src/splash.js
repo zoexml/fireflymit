@@ -1,7 +1,7 @@
 import pc from 'picocolors'
 import { version } from './version.js'
 
-const HEAD = text => pc.bgBlack(pc.brightBlue(text))
+const HEAD = text => pc.bgBlack(pc.blueBright(text))
 
 const LINES = [
   ' ███╗   ██╗███████╗██████╗  ██████╗ ',
@@ -16,7 +16,7 @@ const TAIL = [
   pc.dim(`v${version}`),
   pc.dim('fireflymit/scaffold'),
   '',
-  `${pc.brightGreen('▶')} ${pc.dim('One-command project engineering setup')}`,
+  `${pc.greenBright('▶')} ${pc.dim('One-command project engineering setup')}`,
   '',
   '',
 ]

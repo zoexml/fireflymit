@@ -22,7 +22,7 @@ import { applyConfig } from './apply.js'
 
 const __req = createRequire(import.meta.url)
 const pc = __req('picocolors')
-const { bg, brightBlue, brightGreen, brightYellow, dim, red } = pc
+const { bgGreen, blueBright, dim, greenBright, red, yellowBright } = pc
 
 async function promptPreset() {
   const { isCancel, select, cancel } = await import('@clack/prompts')
@@ -73,7 +73,7 @@ export async function initCommand(target, opts = {}) {
     throw new CliError(`Unknown preset: ${presetId}`)
   }
 
-  console.log(`${brightBlue('▶')} Initializing with preset: ${brightGreen(preset.label)}\n`)
+  console.log(`${blueBright('▶')} Initializing with preset: ${greenBright(preset.label)}\n`)
 
   // 2. Detect / derive project name
   const detected = detectProject(abs)
@@ -96,7 +96,7 @@ export async function initCommand(target, opts = {}) {
       ...(preset.monorepo ? { workspaces: ['packages/*'] } : {}),
     }
     writeFileSync(pkgPath, `${JSON.stringify(minimalPkg, null, 2)}\n`, 'utf-8')
-    console.log(`  ${bg(16, 168, 8)('✓')} package.json`)
+    console.log(`  ${bgGreen('✓')} package.json`)
   }
 
   // 4. Apply each config
@@ -111,21 +111,21 @@ export async function initCommand(target, opts = {}) {
   for (const id of preset.configs) {
     try {
       await applyConfig(id, abs, ctx)
-      console.log(`  ${bg(16, 168, 8)('✓')} ${id}`)
+      console.log(`  ${bgGreen('✓')} ${id}`)
     } catch (err) {
       console.log(`  ${red('✗')} ${id}: ${err.message}`)
     }
   }
 
   // 5. Install
-  console.log(`\n${brightBlue('→')} Running pnpm install...`)
+  console.log(`\n${blueBright('→')} Running pnpm install...`)
   try {
     await execa('pnpm', ['install'], { cwd: abs, stdio: 'inherit' })
   } catch {
-    console.log(`${brightYellow('⚠')} pnpm install failed — run ${brightBlue('pnpm install')} manually\n`)
+    console.log(`${yellowBright('⚠')} pnpm install failed — run ${blueBright('pnpm install')} manually\n`)
   }
 
   console.log()
-  console.log(`${bg(16, 168, 8)(brightGreen(` ✓ ${preset.label} ready at ${abs}`))}`)
+  console.log(`${bgGreen(greenBright(` ✓ ${preset.label} ready at ${abs}`))}`)
   console.log(`${dim('  Next:')} cd ${abs} && pnpm dev\n`)
 }

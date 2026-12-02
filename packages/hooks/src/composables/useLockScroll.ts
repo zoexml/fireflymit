@@ -48,13 +48,27 @@ export const useLockScroll = (trigger: Ref<boolean>) => {
   let scrollBarWidth = 0
   let withoutHiddenClass = false
   let bodyWidth = '0'
+  let cleanupTimer: ReturnType<typeof setTimeout> | undefined
+
+  const applyCleanup = () => {
+    document.body.classList.remove(className)
+    if (withoutHiddenClass) {
+      document.body.style.width = bodyWidth
+    }
+  }
+
+  const clearCleanupTimer = () => {
+    if (cleanupTimer !== undefined) {
+      clearTimeout(cleanupTimer)
+      cleanupTimer = undefined
+    }
+  }
 
   const cleanup = () => {
-    setTimeout(() => {
-      document.body.classList.remove(className)
-      if (withoutHiddenClass && document) {
-        document.body.style.width = bodyWidth
-      }
+    clearCleanupTimer()
+    cleanupTimer = setTimeout(() => {
+      cleanupTimer = undefined
+      applyCleanup()
     }, 200)
   }
 
@@ -63,6 +77,8 @@ export const useLockScroll = (trigger: Ref<boolean>) => {
       cleanup()
       return
     }
+
+    clearCleanupTimer()
 
     withoutHiddenClass = !document.body.classList.contains(className)
     if (withoutHiddenClass) {
@@ -81,5 +97,8 @@ export const useLockScroll = (trigger: Ref<boolean>) => {
     document.body.classList.add(className)
   })
 
-  onScopeDispose(() => cleanup())
+  onScopeDispose(() => {
+    clearCleanupTimer()
+    applyCleanup()
+  })
 }
