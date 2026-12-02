@@ -37,7 +37,7 @@ describe('presets', () => {
 
   it('basic preset has only lint/format/commit', () => {
     const p = PRESETS.basic
-    expect(p.configs).toEqual(['eslint', 'prettier', 'commitlint', 'git-hooks'])
+    expect(p.configs).toEqual(['eslint', 'commitlint', 'git-hooks'])
   })
 
   it('every preset config id exists in CONFIGS', () => {

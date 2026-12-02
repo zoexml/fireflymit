@@ -1,6 +1,6 @@
 # @fireflymit/scaffold
 
-一键给新项目或已有项目套上 fireflymit 团队工程规范（ESLint / Prettier / TS / Stylelint / Commitlint / Git hooks / Turborepo / VSCode / GitHub Actions）。
+一键给新项目或已有项目套上 fireflymit 团队工程规范（ESLint（含格式化）/ TS / Stylelint / Commitlint / Git hooks / Turborepo / VSCode / GitHub Actions）。
 
 ## 安装
 
@@ -56,11 +56,11 @@ firefly apply . --config eslint,typescript,git-hooks --yes
 
 ## Preset 列表
 
-| preset         | framework | monorepo | 包含                                                                                                  |
-| -------------- | --------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `vue-monorepo` | vue       | ✅       | eslint + prettier + typescript + stylelint + commitlint + git-hooks + turbo + vscode + github-actions |
-| `node-lib`     | node      | ❌       | eslint + prettier + typescript + commitlint + git-hooks + vscode                                      |
-| `basic`        | node      | ❌       | eslint + prettier + commitlint + git-hooks                                                            |
+| preset         | framework | monorepo | 包含                                                                                       |
+| -------------- | --------- | -------- | ------------------------------------------------------------------------------------------ |
+| `vue-monorepo` | vue       | ✅       | eslint + typescript + stylelint + commitlint + git-hooks + turbo + vscode + github-actions |
+| `node-lib`     | node      | ❌       | eslint + typescript + commitlint + git-hooks + vscode                                      |
+| `basic`        | node      | ❌       | eslint + commitlint + git-hooks                                                            |
 
 ## Config 列表
 
@@ -68,8 +68,7 @@ firefly apply . --config eslint,typescript,git-hooks --yes
 
 | config id        | 输出                                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| `eslint`         | `eslint.config.js`                                                                                            |
-| `prettier`       | `.prettierrc.json`                                                                                            |
+| `eslint`         | `eslint.config.js`（代码风格与格式化统一由 ESLint 负责）                                                      |
 | `typescript`     | `tsconfig.json`（按 preset 切换 extends）                                                                     |
 | `stylelint`      | `.stylelintrc.js`（仅 vue-monorepo）                                                                          |
 | `commitlint`     | `commitlint.config.js`                                                                                        |

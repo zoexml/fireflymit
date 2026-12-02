@@ -63,24 +63,24 @@ const activeMenu = computed(() => route.path)
 html,
 body,
 #app {
-  margin: 0;
-  padding: 0;
   width: 100%;
   height: 100%;
+  padding: 0;
+  margin: 0;
   overflow: hidden;
 }
 
 .app-shell {
   display: flex;
+  flex: 1;
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  flex: 1;
 
   .app-container {
     display: flex;
-    flex-direction: row;
     flex: 1;
+    flex-direction: row;
     height: 100%;
     min-height: 0;
     overflow: hidden;
@@ -89,20 +89,20 @@ body,
   .app-aside {
     display: flex;
     flex: 0 0 220px;
+    flex-shrink: 0;
     flex-direction: column;
     width: 220px;
     min-height: 0;
-    flex-shrink: 0;
-    border-right: 1px solid #e5e7eb;
     background-color: #fff;
+    border-right: 1px solid #e5e7eb;
     box-shadow: 1px 0 0 rgb(15 23 42 / 3%);
   }
 
   .app-brand {
     display: flex;
     flex-shrink: 0;
-    align-items: center;
     gap: 10px;
+    align-items: center;
     height: 64px;
     padding: 0 18px;
     border-bottom: 1px solid #eef2f7;
@@ -113,20 +113,20 @@ body,
       justify-content: center;
       width: 32px;
       height: 32px;
-      border-radius: 8px;
-      background-color: var(--el-color-primary);
-      color: var(--el-color-white);
       font-size: 16px;
       font-weight: 700;
       line-height: 1;
+      color: var(--el-color-white);
+      background-color: var(--el-color-primary);
+      border-radius: 8px;
     }
 
     .app-brand__name {
       min-width: 0;
-      color: #111827;
       font-size: 16px;
       font-weight: 700;
       line-height: 1.4;
+      color: #111827;
       white-space: nowrap;
     }
   }
@@ -134,27 +134,27 @@ body,
   .app-menu {
     flex: 1;
     min-height: 0;
-    border-right: 0;
     padding: 10px;
+    border-right: 0;
 
     .el-menu-item {
       height: 42px;
       margin-bottom: 4px;
-      border-radius: 8px;
-      color: var(--el-text-color-regular);
       font-size: 15px;
       font-weight: 500;
       line-height: 42px;
+      color: var(--el-text-color-regular);
+      border-radius: 8px;
 
       &:hover {
-        background-color: var(--el-fill-color-light);
         color: var(--el-text-color-primary);
+        background-color: var(--el-fill-color-light);
       }
 
       &.is-active {
-        background-color: var(--el-color-primary-light-9);
-        color: var(--el-color-primary);
         font-weight: 700;
+        color: var(--el-color-primary);
+        background-color: var(--el-color-primary-light-9);
       }
     }
   }
@@ -177,14 +177,14 @@ body,
     .app-view {
       display: flex;
       flex: 1;
-      min-height: 0;
       min-width: 0;
+      min-height: 0;
       overflow: hidden;
 
       .route-page {
         flex: 1;
-        min-height: 0;
         min-width: 0;
+        min-height: 0;
         overflow: hidden;
       }
     }
@@ -205,8 +205,8 @@ body,
       .app-brand__mark {
         width: 28px;
         height: 28px;
-        border-radius: 7px;
         font-size: 14px;
+        border-radius: 7px;
       }
 
       .app-brand__name {

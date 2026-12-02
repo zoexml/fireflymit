@@ -479,50 +479,50 @@ const handleDensityChange = (size: ProTableSize) => {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 0;
   width: 100%;
+  min-height: 0;
 
   &--loading {
-    opacity: 0.72;
     pointer-events: none;
+    opacity: 0.72;
   }
 
   &__table {
     flex: 1;
-    min-height: 0;
     width: 100%;
+    min-height: 0;
   }
 
   &__toolbar {
     display: flex;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
     width: 100%;
     margin-bottom: 12px;
 
     &-title {
       min-width: 0;
-      color: var(--el-text-color-primary);
       font-size: 16px;
       font-weight: 600;
       line-height: 32px;
+      color: var(--el-text-color-primary);
     }
 
     &-actions {
       display: flex;
       flex: 1;
+      gap: 8px;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
       min-width: 0;
     }
 
     &-custom,
     &-options {
       display: flex;
-      align-items: center;
       gap: 8px;
+      align-items: center;
     }
 
     &-button {
@@ -544,8 +544,8 @@ const handleDensityChange = (size: ProTableSize) => {
     display: flex;
     flex-direction: column;
     width: min(320px, 92vw);
-    height: 100%;
     min-width: 0;
+    height: 100%;
     padding: 20px;
     background-color: var(--el-bg-color);
     box-shadow: var(--el-box-shadow-dark);
@@ -553,9 +553,9 @@ const handleDensityChange = (size: ProTableSize) => {
 
   &__drawer-header {
     display: flex;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
     min-height: 48px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--el-border-color-lighter);
@@ -563,17 +563,17 @@ const handleDensityChange = (size: ProTableSize) => {
 
   &__drawer-title {
     display: flex;
-    align-items: center;
     gap: 8px;
+    align-items: center;
     min-width: 0;
-    color: var(--el-text-color-primary);
     font-size: 16px;
     font-weight: 600;
+    color: var(--el-text-color-primary);
 
     .ffm-svg-icon {
       flex-shrink: 0;
-      color: var(--el-color-primary);
       font-size: 18px;
+      color: var(--el-color-primary);
     }
   }
 
@@ -584,9 +584,9 @@ const handleDensityChange = (size: ProTableSize) => {
 
   &__drawer-desc {
     margin-top: 12px;
-    color: var(--el-text-color-secondary);
     font-size: 13px;
     line-height: 20px;
+    color: var(--el-text-color-secondary);
   }
 
   &__drawer-body {
@@ -600,13 +600,13 @@ const handleDensityChange = (size: ProTableSize) => {
 
     &-actions {
       display: flex;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       margin-bottom: 10px;
-      color: var(--el-text-color-primary);
       font-size: 14px;
       font-weight: 600;
+      color: var(--el-text-color-primary);
     }
 
     &-list {
@@ -617,23 +617,23 @@ const handleDensityChange = (size: ProTableSize) => {
 
     &-item {
       display: flex;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       min-width: 0;
       height: 38px;
       padding: 0 10px;
+      cursor: pointer;
+      background-color: var(--el-fill-color-blank);
       border: 1px solid var(--el-border-color-lighter);
       border-radius: 8px;
-      background-color: var(--el-fill-color-blank);
-      cursor: pointer;
       transition:
         background-color var(--el-transition-duration-fast),
         border-color var(--el-transition-duration-fast);
 
       &:hover {
-        border-color: var(--el-color-primary-light-5);
         background-color: var(--el-fill-color-light);
+        border-color: var(--el-color-primary-light-5);
       }
 
       &.is-disabled {
@@ -641,8 +641,8 @@ const handleDensityChange = (size: ProTableSize) => {
         opacity: 0.58;
 
         &:hover {
-          border-color: var(--el-border-color-lighter);
           background-color: var(--el-fill-color-blank);
+          border-color: var(--el-border-color-lighter);
         }
       }
 
@@ -662,38 +662,38 @@ const handleDensityChange = (size: ProTableSize) => {
     &-label {
       display: block;
       overflow: hidden;
-      color: var(--el-text-color-primary);
       text-overflow: ellipsis;
+      color: var(--el-text-color-primary);
       white-space: nowrap;
     }
 
     &-status {
       flex-shrink: 0;
-      color: var(--el-text-color-placeholder);
       font-size: 15px;
+      color: var(--el-text-color-placeholder);
     }
   }
 
   &__pagination {
     display: flex;
-    align-items: center;
     gap: 12px;
+    align-items: center;
     width: 100%;
     margin-top: 12px;
 
     &-total {
       flex-shrink: 0;
-      color: var(--el-text-color-regular);
       font-size: var(--el-pagination-font-size, 14px);
       line-height: var(--el-pagination-button-height, 32px);
+      color: var(--el-text-color-regular);
       white-space: nowrap;
     }
 
     :deep(.el-pagination) {
       flex: 1;
       justify-content: flex-end;
-      min-width: 0;
       width: 100%;
+      min-width: 0;
     }
   }
 }
@@ -701,8 +701,8 @@ const handleDensityChange = (size: ProTableSize) => {
 @media (width <= 768px) {
   .ffm-table {
     &__toolbar {
-      align-items: flex-start;
       flex-direction: column;
+      align-items: flex-start;
 
       &-actions {
         justify-content: flex-start;

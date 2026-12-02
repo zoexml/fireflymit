@@ -239,15 +239,15 @@ const lazyErrorSrc = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/s
 
 <style lang="scss" scoped>
 .page-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-  padding: 16px;
-  gap: 16px;
   box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  overflow: hidden;
 
   .toolbar {
     flex-shrink: 0;
@@ -255,14 +255,14 @@ const lazyErrorSrc = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/s
 
   .content-area {
     flex: 1;
-    min-height: 0;
     min-width: 0;
+    min-height: 0;
     overflow: hidden;
 
     .content-scrollbar {
+      min-width: 0;
       height: 100%;
       min-height: 0;
-      min-width: 0;
 
       :deep(.el-scrollbar__wrap) {
         overscroll-behavior: contain;
@@ -270,8 +270,8 @@ const lazyErrorSrc = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/s
     }
 
     .content-scroll {
-      padding: 0 4px 64px;
       box-sizing: border-box;
+      padding: 0 4px 64px;
     }
   }
 }

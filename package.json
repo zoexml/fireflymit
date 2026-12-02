@@ -41,6 +41,8 @@
     "preview:docs": "vitepress preview apps/docs",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "lint:style": "stylelint \"{packages,apps}/**/*.{css,scss,vue}\"",
+    "lint:style:fix": "stylelint \"{packages,apps}/**/*.{css,scss,vue}\" --fix",
     "test": "turbo run test",
     "commit": "git-cz",
     "check-types": "turbo run check-types",
@@ -89,6 +91,7 @@
     "commit-msg": "npx --no-install commitlint --edit $1"
   },
   "lint-staged": {
-    "*": "eslint --fix"
+    "*": "eslint --fix",
+    "*.{css,scss,vue}": "stylelint --fix"
   }
 }

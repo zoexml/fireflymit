@@ -19,8 +19,10 @@ pnpm build:ui               # 仅构建 UI 组件库
 pnpm build:utils            # 仅构建 utils
 
 # Lint 与格式化（格式化统一由 ESLint 负责）
-pnpm lint                   # ESLint 检查
+pnpm lint                   # ESLint 检查（含格式化）
 pnpm lint:fix               # ESLint 自动修复
+pnpm lint:style             # Stylelint 检查（css / scss / vue）
+pnpm lint:style:fix         # Stylelint 自动修复
 
 # 测试（vitest，有测试的包：ui / playground / scaffold）
 pnpm test                   # 通过 Turbo 运行 vitest

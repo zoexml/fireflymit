@@ -442,9 +442,9 @@ defineExpose({
 
   &__file-main {
     display: flex;
-    min-width: 0;
     gap: 8px;
     align-items: center;
+    min-width: 0;
   }
 
   &__file-icon {
@@ -456,10 +456,10 @@ defineExpose({
     min-width: 0;
     padding: 0;
     overflow: hidden;
+    text-overflow: ellipsis;
     font: inherit;
     color: var(--el-text-color-primary, #303133);
     text-align: left;
-    text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
     background: transparent;

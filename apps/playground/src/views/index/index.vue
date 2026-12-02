@@ -25,15 +25,15 @@ const activeComponent = ref(components[0].value)
 
 <style lang="scss" scoped>
 .page-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-  padding: 16px;
-  gap: 16px;
   box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  overflow: hidden;
 
   .toolbar {
     flex-shrink: 0;
@@ -41,25 +41,25 @@ const activeComponent = ref(components[0].value)
 
   .content-area {
     flex: 1;
-    min-height: 0;
     min-width: 0;
+    min-height: 0;
     overflow: hidden;
 
     .content-scrollbar {
+      min-width: 0;
       height: 100%;
       min-height: 0;
-      min-width: 0;
 
       :deep(.el-scrollbar__wrap) {
         overscroll-behavior: contain;
       }
 
       :deep(.content-scroll) {
-        display: flex;
-        min-height: 0;
-        height: 100%;
-        padding: 0 4px 4px;
         box-sizing: border-box;
+        display: flex;
+        height: 100%;
+        min-height: 0;
+        padding: 0 4px 4px;
       }
     }
   }

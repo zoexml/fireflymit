@@ -209,8 +209,8 @@ onUnmounted(() => {
 .ffm-drag-verify {
   position: relative;
   overflow: hidden;
-  user-select: none;
   touch-action: none;
+  user-select: none;
 
   &__progress-bar {
     position: absolute;

@@ -162,25 +162,25 @@ defineExpose({
 
   &__footer {
     display: flex;
-    justify-content: flex-end;
     gap: 8px;
+    justify-content: flex-end;
     padding: 16px 24px 20px;
-    border-top: 1px solid var(--el-border-color-lighter);
     background-color: var(--el-bg-color);
+    border-top: 1px solid var(--el-border-color-lighter);
   }
 
   .el-dialog__header {
     padding: 20px 24px 14px;
     margin-right: 0;
-    border-bottom: 1px solid var(--el-border-color-extra-light);
     background: linear-gradient(180deg, var(--el-fill-color-extra-light) 0%, var(--el-bg-color) 100%);
+    border-bottom: 1px solid var(--el-border-color-extra-light);
   }
 
   .el-dialog__title {
-    color: var(--el-text-color-primary);
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
+    color: var(--el-text-color-primary);
   }
 
   .el-dialog__headerbtn {

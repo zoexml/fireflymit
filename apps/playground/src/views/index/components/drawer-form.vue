@@ -71,9 +71,9 @@ const handleSubmit = async (values: Record<string, any>) => {
 
   .demo-header {
     display: flex;
+    gap: 16px;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
     margin-bottom: 14px;
 
     .demo-heading {
@@ -81,17 +81,17 @@ const handleSubmit = async (values: Record<string, any>) => {
 
       .demo-title {
         margin: 0;
-        color: #111827;
         font-size: 18px;
         font-weight: 600;
         line-height: 26px;
+        color: #111827;
       }
 
       .demo-description {
         margin: 4px 0 0;
-        color: #64748b;
         font-size: 13px;
         line-height: 20px;
+        color: #64748b;
       }
     }
   }
@@ -109,21 +109,21 @@ const handleSubmit = async (values: Record<string, any>) => {
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      color: #334155;
       font-size: 13px;
       font-weight: 600;
-      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
       background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .demo-output {
       min-height: 88px;
-      margin: 0;
       padding: 14px;
+      margin: 0;
       overflow: auto;
-      color: #334155;
       font-size: 13px;
       line-height: 20px;
+      color: #334155;
       background-color: #fff;
     }
   }

@@ -128,7 +128,7 @@ import { useLockScroll, vCopy } from '@fireflymit/ui'
 
 ### @fireflymit/scaffold
 
-一键给新项目或已有项目套上团队工程规范的 CLI 工具。支持三种预设（vue-monorepo / node-lib / basic），可单独应用或组合各种 config（ESLint、Prettier、TypeScript 等）。
+一键给新项目或已有项目套上团队工程规范的 CLI 工具。支持三种预设（vue-monorepo / node-lib / basic），可单独应用或组合各种 config（ESLint、TypeScript、Stylelint 等）。
 
 ```bash
 # 初始化新项目

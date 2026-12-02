@@ -164,18 +164,18 @@ defineExpose({
   &__body {
     flex: 1;
     min-height: 0;
-    overflow: auto;
     padding: 22px 24px 28px;
+    overflow: auto;
   }
 
   &__footer {
     display: flex;
     flex-shrink: 0;
-    justify-content: flex-end;
     gap: 8px;
+    justify-content: flex-end;
     padding: 16px 24px;
-    border-top: 1px solid var(--el-border-color-lighter);
     background-color: var(--el-bg-color);
+    border-top: 1px solid var(--el-border-color-lighter);
     box-shadow: 0 -8px 20px rgb(15 23 42 / 4%);
   }
 
@@ -183,15 +183,15 @@ defineExpose({
     align-items: center;
     padding: 20px 24px 16px;
     margin-bottom: 0;
-    border-bottom: 1px solid var(--el-border-color-extra-light);
     background: linear-gradient(180deg, var(--el-fill-color-extra-light) 0%, var(--el-bg-color) 100%);
+    border-bottom: 1px solid var(--el-border-color-extra-light);
   }
 
   .el-drawer__title {
-    color: var(--el-text-color-primary);
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
+    color: var(--el-text-color-primary);
   }
 
   .el-drawer__close-btn {

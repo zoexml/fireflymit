@@ -144,8 +144,6 @@ export async function applyConfig(id, target, ctx) {
   switch (id) {
     case 'eslint':
       return renderFile(join(presetDir, 'eslint.config.js.tpl'), destPath(target, 'eslint.config.js'), ctx)
-    case 'prettier':
-      return renderFile(join(presetDir, '.prettierrc.json.tpl'), destPath(target, '.prettierrc.json'), ctx)
     case 'typescript':
       return renderFile(join(presetDir, 'tsconfig.json.tpl'), destPath(target, 'tsconfig.json'), ctx)
     case 'stylelint':

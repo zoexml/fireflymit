@@ -139,17 +139,17 @@ const handlePreview = (file: UploadFile) => {
 
       .demo-title {
         margin: 0;
-        color: #111827;
         font-size: 18px;
         font-weight: 600;
         line-height: 26px;
+        color: #111827;
       }
 
       .demo-description {
         margin: 4px 0 0;
-        color: #64748b;
         font-size: 13px;
         line-height: 20px;
+        color: #64748b;
       }
     }
   }
@@ -165,10 +165,10 @@ const handlePreview = (file: UploadFile) => {
 
     &__title {
       margin: 0 0 10px;
-      color: #334155;
       font-size: 14px;
       font-weight: 600;
       line-height: 22px;
+      color: #334155;
     }
   }
 
@@ -185,29 +185,29 @@ const handlePreview = (file: UploadFile) => {
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      color: #334155;
       font-size: 13px;
       font-weight: 600;
+      color: #334155;
       background-color: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .demo-output {
       max-height: 180px;
-      margin: 0;
       padding: 14px;
+      margin: 0;
       overflow: auto;
-      color: #334155;
       font-size: 12px;
       line-height: 18px;
+      color: #334155;
       background-color: #fff;
     }
 
     .demo-log {
       padding: 10px 14px;
-      color: #64748b;
       font-size: 13px;
       line-height: 20px;
+      color: #64748b;
       background-color: #f8fafc;
       border-top: 1px solid #e2e8f0;
     }

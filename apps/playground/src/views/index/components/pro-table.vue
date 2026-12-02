@@ -184,28 +184,32 @@ const columns: ProTableColumn<UserRow>[] = [
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-height: 0;
   width: 100%;
+  min-height: 0;
 
   &--full {
     flex: 1;
     height: 100%;
+
+    .pro-table-demo__section {
+      flex: 1;
+    }
   }
 
   &__toolbar {
     display: flex;
     flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
   }
 
   &__toolbar-left,
   &__toolbar-right {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 8px;
+    align-items: center;
   }
 
   &__toolbar-left {
@@ -217,16 +221,10 @@ const columns: ProTableColumn<UserRow>[] = [
   }
 
   &__section {
-    min-height: 0;
-    min-width: 0;
     display: flex;
     flex-direction: column;
-  }
-
-  &--full {
-    .pro-table-demo__section {
-      flex: 1;
-    }
+    min-width: 0;
+    min-height: 0;
   }
 }
 

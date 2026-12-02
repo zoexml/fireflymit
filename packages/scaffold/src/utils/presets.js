@@ -3,7 +3,6 @@
  *
  * Config ids map to files under templates/<preset>/:
  *   - eslint        → eslint.config.js.tpl
- *   - prettier      → .prettierrc.json.tpl
  *   - typescript    → tsconfig.json.tpl
  *   - stylelint     → .stylelintrc.js.tpl
  *   - commitlint    → commitlint.config.js.tpl
@@ -17,7 +16,6 @@
 
 export const CONFIGS = {
   'eslint': { label: 'ESLint', description: '@fireflymit/eslint-config', requires: ['typescript'] },
-  'prettier': { label: 'Prettier', description: 'Prettier 格式化配置' },
   'typescript': { label: 'TypeScript', description: '@fireflymit/typescript-config' },
   'stylelint': { label: 'Stylelint', description: '@fireflymit/stylelint-config' },
   'commitlint': { label: 'CommitLint', description: '@fireflymit/commitlint-config' },
@@ -33,21 +31,21 @@ export const PRESETS = {
     description: 'Vue 3 + TS + Element Plus monorepo with Turborepo',
     framework: 'vue',
     monorepo: true,
-    configs: ['eslint', 'prettier', 'typescript', 'stylelint', 'commitlint', 'git-hooks', 'turbo', 'vscode', 'github-actions'],
+    configs: ['eslint', 'typescript', 'stylelint', 'commitlint', 'git-hooks', 'turbo', 'vscode', 'github-actions'],
   },
   'node-lib': {
     label: 'Node Library',
     description: 'TypeScript library without frontend tooling',
     framework: 'node',
     monorepo: false,
-    configs: ['eslint', 'prettier', 'typescript', 'commitlint', 'git-hooks', 'vscode'],
+    configs: ['eslint', 'typescript', 'commitlint', 'git-hooks', 'vscode'],
   },
   'basic': {
     label: 'Basic JavaScript',
     description: 'Minimal lint + format + commit hooks',
     framework: 'node',
     monorepo: false,
-    configs: ['eslint', 'prettier', 'commitlint', 'git-hooks'],
+    configs: ['eslint', 'commitlint', 'git-hooks'],
   },
 }
 
