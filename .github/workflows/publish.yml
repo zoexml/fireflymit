@@ -81,5 +81,7 @@ jobs:
           publish: pnpm release
           commit: 'chore: version packages'
           title: 'chore: version packages'
+          # npm 包通过 registry 分发，不需要 GitHub Releases
+          createGithubReleases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

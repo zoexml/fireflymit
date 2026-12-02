@@ -19,6 +19,7 @@ title: 发布
 2. 合并到 `main`。
 3. `📦 Publish Packages` 工作流自动创建 `chore: version packages` PR（由 changesets/action 生成）。
 4. 合并该版本 PR，工作流再次运行并执行 `changeset publish`，通过 trusted publishing 发布。
+   包通过 npm registry 分发，**不创建 GitHub Releases**（`createGithubReleases: false`）。
 
 发布完成后验证：
 
