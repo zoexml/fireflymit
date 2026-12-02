@@ -26,7 +26,8 @@
     "clean": "rimraf .turbo node_modules dist",
     "check-types": "tsc --noEmit --project tsconfig.json",
     "build": "unbuild",
-    "release": "pnpm publish --no-git-checks"
+    "release": "pnpm publish --no-git-checks",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "vue": "^3.0.0"
@@ -38,6 +39,7 @@
     "rimraf": "^6.1.2",
     "typescript": "5.9.3",
     "unbuild": "^3.6.1",
+    "vitest": "^4.0.14",
     "vue": "^3.5.21"
   }
 }

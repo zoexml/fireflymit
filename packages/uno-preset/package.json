@@ -28,12 +28,14 @@
     "clean": "rimraf .turbo node_modules dist",
     "check-types": "tsc --noEmit --project tsconfig.json",
     "build": "unbuild",
-    "release": "pnpm publish --no-git-checks"
+    "release": "pnpm publish --no-git-checks",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "unocss": "^66.6.8"
   },
   "devDependencies": {
-    "unocss": "^66.6.8"
+    "unocss": "^66.6.8",
+    "vitest": "^4.0.14"
   }
 }

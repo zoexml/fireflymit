@@ -214,6 +214,9 @@ importers:
       unbuild:
         specifier: ^3.6.1
         version: 3.6.1(sass@1.99.0)(typescript@5.9.3)(vue-tsc@3.3.6(typescript@5.9.3))(vue@3.5.46(typescript@5.9.3))
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
       vue:
         specifier: ^3.5.21
         version: 3.5.46(typescript@5.9.3)
@@ -226,6 +229,10 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^19.8.1
         version: 19.8.1
+    devDependencies:
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
 
   packages/lint-configs/eslint-config:
     dependencies:
@@ -241,8 +248,16 @@ importers:
       eslint-plugin-format:
         specifier: ^2.0.1
         version: 2.0.1(eslint@10.16.0(jiti@2.7.0))
+    devDependencies:
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
 
-  packages/lint-configs/typescript-config: {}
+  packages/lint-configs/typescript-config:
+    devDependencies:
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
 
   packages/scaffold:
     dependencies:
@@ -326,8 +341,15 @@ importers:
       unocss:
         specifier: ^66.6.8
         version: 66.6.8(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
 
-  packages/utils: {}
+  packages/utils:
+    devDependencies:
+      vitest:
+        specifier: ^4.0.14
+        version: 4.1.12(@types/node@24.12.2)(jsdom@29.1.1)(vite@8.3.8(@types/node@24.12.2)(esbuild@0.27.7)(jiti@2.7.0)(sass@1.99.0)(terser@5.46.2)(tsx@4.21.0)(yaml@2.9.1))
 
 packages:
 

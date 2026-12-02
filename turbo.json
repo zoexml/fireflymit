@@ -32,7 +32,9 @@
     },
     // 测试任务
     "test": {
-      "inputs": ["src/**/*.{ts,tsx,vue}", "**/*.spec.ts", "**/*.test.ts"]
+      // 测试会 import 工作区其他包的构建产物（dist），先构建依赖
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$"]
     },
     // 发包（使用 release 避免与 pnpm publish 生命周期冲突）
     "release": {

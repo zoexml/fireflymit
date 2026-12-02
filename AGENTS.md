@@ -24,7 +24,7 @@ pnpm lint:fix               # ESLint 自动修复
 pnpm lint:style             # Stylelint 检查（css / scss / vue）
 pnpm lint:style:fix         # Stylelint 自动修复
 
-# 测试（vitest，有测试的包：ui / playground / scaffold）
+# 测试（vitest：ui / scaffold / utils / hooks / uno-preset / eslint-config / commitlint-config / typescript-config）
 pnpm test                   # 通过 Turbo 运行 vitest
 
 # 针对单个包执行命令
@@ -95,5 +95,6 @@ apps/* ──> ui, hooks, utils, uno-preset
 - 库包使用 `unbuild`；`@fireflymit/ui` 使用 `vite build` 输出 ESM
 - 组件使用带 TypeScript 的 `.vue` SFC 格式
 - 团队 ESLint 规则统一维护在 `packages/lint-configs/eslint-config` 的 `teamRules`，新项目只需 `export default fireflymit()`，不要在项目内重复追加规则
+- 测试统一使用 vitest，放在包根 `__tests__/`（`packages/ui` 为 `src/__tests__/`）
 - Lint-staged 在 pre-commit 钩子上运行 ESLint
 - 提交信息遵循 conventional commits（由 commitlint 校验）
