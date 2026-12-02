@@ -4,7 +4,7 @@ import { generateSidebar } from 'vitepress-sidebar'
 // 顶部导航栏
 export const nav = [
   {
-    text: '前端物料库',
+    text: '物料库',
     items: [
       { text: '工具', link: '/tools/start/installation' },
       { text: '组件文档', link: '/ui/' },
@@ -52,7 +52,7 @@ export const sidebar = generateSidebar([
     scanStartPath: 'tools',
     resolvePath: '/tools/',
     useTitleFromFrontmatter: true,
-    manualSortFileNameByPriority: ['start', 'cli', 'hooks', 'plugins'],
+    manualSortFileNameByPriority: ['start', 'hooks', 'utils', 'plugins'],
     collapsed: false,
   },
   {

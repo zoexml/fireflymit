@@ -4,9 +4,9 @@ title: 项目总览
 
 # 项目总览
 
-fireflymit 是一个 pnpm Monorepo：对外发布前端物料（UI 组件、Hooks、工具函数、CLI），并包含组件开发用的 playground 与 VitePress 文档站。
+fireflymit 是一个 pnpm Monorepo：对外发布物料（UI 组件、Hooks、工具函数、CLI），并包含组件开发用的 playground 与 VitePress 文档站。
 
-本分区记录整套工程「怎么组织、怎么跑起来、怎么部署」；前端物料的安装与使用见 [前端物料库](/tools/start/installation)。
+本分区记录整套工程「怎么组织、怎么跑起来、怎么部署」；物料的安装与使用见 [物料库](/tools/start/installation)。
 
 ## 仓库结构
 

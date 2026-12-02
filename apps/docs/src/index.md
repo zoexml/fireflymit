@@ -7,7 +7,7 @@ titleTemplate: 物料库
 
 hero:
   name: 'fireflymit'
-  text: '前端物料库'
+  text: '物料库'
   tagline: Vue 3 组件 + 指令 + Hooks + 工具函数
   image:
     src: /logo.png
@@ -42,6 +42,7 @@ features:
   - icon: 🔧
     title: 工具函数
     details: 轻量级工具函数库 — 数组、日期、DOM、字符串处理，支持 Tree Shaking。
+    link: /tools/utils/
   - icon: 📦
     title: 一站安装
     details: 只需安装 @fireflymit/ui，即可使用所有组件、指令、Hooks 和工具函数。
