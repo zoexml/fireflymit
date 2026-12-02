@@ -5,9 +5,8 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  shell-quote@<1.11.0: 1.11.0
-  tinypool@<2.2.0: 2.2.0
   cross-spawn@<7.1.0: 7.1.2
+  tinypool@<2.2.0: 2.2.0
   vitepress@1>vite: 6.4.6
 
 importers:

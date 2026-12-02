@@ -94,7 +94,6 @@
   - [ ] playground 增加所有组件的可交互调试页面
   - [ ] 增加组件生成脚本文档：命名、目录、导出、测试
   - [ ] 增加 VS Code 推荐插件和 workspace settings
-  - [ ] 增加 Docker 开发环境使用说明和适用场景
 - [ ] 仓库治理
   - [ ] 清理并忽略构建产物、缓存、临时文件
   - [ ] 统一包内 README、LICENSE、CHANGELOG、exports、files 字段
