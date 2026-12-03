@@ -4,8 +4,6 @@
 
 ## 下一步优先级
 
-- [ ] **P0** 修复 `generate:component` 脚本失效：`package.json` 指向的 `scripts/generate-component.mjs` 不存在
-- [ ] **P0** CI 增加 `pnpm build`；开启 `main` 分支保护，把 CI 设为必需检查
 - [ ] **P1** 发布 `@fireflymit/typescript-config` / `@fireflymit/commitlint-config`（或模板内联），修复脚手架生成项目无法安装依赖的问题
 - [ ] **P1** 统一包治理：LICENSE、README、PR/issue 模板（现有 `pull_reuqest_template.md` 文件名拼写错误）、CODEOWNERS、SECURITY
 - [ ] **P2** 测试深化：utils/hooks 边界输入、组件 props/事件、关键交互 E2E、视觉回归
@@ -15,7 +13,7 @@
 ## 已完成
 
 - [x] CI 校验、Changesets 发布、文档部署的稳定流程
-  - `.github/workflows/ci.yml`：lint / lint:style / check-types / test
+  - `.github/workflows/ci.yml`：build / lint / lint:style / check-types / test
   - Publish 工作流：OIDC trusted publishing + provenance，不创建 GitHub Releases、不打 git tag
   - Deploy Docs：GitHub Pages 自动部署
 - [x] `@fireflymit/eslint-config` 公开发布（0.2.0），内置团队规则；smart-price 已接入
@@ -31,6 +29,8 @@
 - [x] 清理并忽略构建产物、缓存、临时文件（`.gitignore`、空目录、Storybook 残留）
 - [x] VS Code 推荐插件与 workspace settings
 - [x] 业务组件：ProTable、DialogForm、DrawerForm、Upload（组件 + 文档 + 演示 + 测试）
+- [x] 组件生成脚手架 `scripts/generate-component.mjs`（SFC、类型、导出、文档、演示、测试）
+- [x] CI 执行 `pnpm build`，并把 CI 设为 `main` 的必需检查（分支保护已开启）
 
 ## 待办
 
@@ -64,7 +64,6 @@
 - [ ] 组件工程规范
   - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构
   - [ ] 统一组件、事件、插槽和 CSS 变量命名
-  - [ ] 建立组件生成脚手架（含失效脚本修复），自动生成 SFC、类型、文档、演示、测试与导出
   - [ ] 组件废弃策略与 breaking change 记录方式
 
 ### 工具库
@@ -88,8 +87,6 @@
 ### 项目基础设施
 
 - [ ] CI / 质量门禁
-  - [ ] CI 增加 `pnpm build`
-  - [ ] 开启 main 分支保护，要求 CI 通过
   - [ ] 覆盖率报告与最小覆盖率阈值
   - [ ] bundle size 检查
 - [ ] 发布流程
