@@ -16,7 +16,10 @@
   - `.github/workflows/ci.yml`：build / lint / lint:style / check-types / test
   - Publish 工作流：OIDC trusted publishing + provenance，不创建 GitHub Releases、不打 git tag
   - Deploy Docs：GitHub Pages 自动部署
-- [x] `@fireflymit/eslint-config` 公开发布（0.2.0），内置团队规则；smart-price 已接入
+- [x] `@fireflymit/eslint-config` 公开发布（0.2.0），集中团队规则并启用未使用变量检查；smart-price 已接入
+- [x] 样式工具链统一：Stylelint 根配置（忽略规则单一来源）、pre-commit 与 CI 接入；移除独立 Prettier
+- [x] 测试基础设施：8 个包接入 vitest（76 个用例），CI 执行；`check-types` / `test` 自动先构建依赖
+- [x] 文档站导航：Hooks / Utils 入口、组件文档置顶、相关链接精简
 - [x] UI 组件文档导航与组件总览页（`/ui/` 15 个组件页）
 - [x] 组件 Props / Events / Slots / 实例方法文档
 - [x] Hooks、Directives、Utils 的 API 文档页
@@ -40,7 +43,7 @@
   - [ ] 基础用法、复杂场景、禁用态、加载态、边界态示例
   - [ ] `@fireflymit/ui/resolver` 自动按需引入示例
   - [ ] 主题变量、样式覆盖、暗色模式使用示例
-  - [ ] 安装、全量引入、手动按需引入、自动按需引入文档
+  - [ ] 安装、全量引入、手动按需引入、自动按需引入文档（安装与基础按需已覆盖，缺 Resolver 自动按需）
   - [ ] 常见问题：样式未生效、组件未自动导入、类型声明缺失、Element Plus peer 依赖
 
 ### 组件开发
@@ -62,7 +65,7 @@
   - [ ] `SvgIcon`：本地图标集合、尺寸/颜色继承、加载失败提示
   - [ ] `TextScroll`：横向/纵向、暂停、速度配置、多条数据队列
 - [ ] 组件工程规范
-  - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构
+  - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构（结构与文档 15/15 已统一；演示 14/15，组件级测试待补）
   - [ ] 统一组件、事件、插槽和 CSS 变量命名
   - [ ] 组件废弃策略与 breaking change 记录方式
 
