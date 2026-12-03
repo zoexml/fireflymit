@@ -46,5 +46,5 @@ export default {
     'no-empty-source': null,
   },
   allowEmptyInput: true,
-  ignoreFiles: ['node_modules/**/*', 'dist*/**/*'],
+  ignoreFiles: ['**/dist/**', '**/.vitepress/dist/**', '**/public/**', '**/__tests__/**'],
 }

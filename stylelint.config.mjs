@@ -53,7 +53,11 @@ export default {
   },
   allowEmptyInput: true,
   ignoreFiles: [
-    'node_modules/**/*',
-    'dist*/**/*',
+    // 构建产物与文档站生成产物
+    '**/dist/**',
+    '**/.vitepress/dist/**',
+    // 静态资源与测试目录中的样式不参与检查
+    '**/public/**',
+    '**/__tests__/**',
   ],
 }
