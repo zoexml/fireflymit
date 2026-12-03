@@ -24,8 +24,12 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true })
 })
 
+// picocolors 在 CI 环境会启用颜色，断言前去掉 ANSI 码
+// eslint-disable-next-line no-control-regex -- ANSI 转义序列必然包含控制字符
+const stripAnsi = text => text.replace(/\u001B\[[0-9;]*m/g, '')
+
 function output() {
-  return log.mock.calls.flat().join('\n')
+  return stripAnsi(log.mock.calls.flat().join('\n'))
 }
 
 describe('applyCommand()', () => {
