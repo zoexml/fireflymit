@@ -1,5 +1,10 @@
 // @see: https://vitepress-sidebar.jooy2.com/
+import { relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { generateSidebar } from 'vitepress-sidebar'
+
+// 相对 cwd 计算：vitepress 构建可能以仓库根或 apps/docs 为工作目录
+const docsSrc = relative(process.cwd(), fileURLToPath(new URL('../../src', import.meta.url)))
 
 // 顶部导航栏
 export const nav = [
@@ -58,7 +63,7 @@ export const nav = [
 // 侧边栏
 export const sidebar = generateSidebar([
   {
-    documentRootPath: 'apps/docs/src',
+    documentRootPath: docsSrc,
     scanStartPath: 'tools',
     resolvePath: '/tools/',
     useTitleFromFrontmatter: true,
@@ -67,7 +72,7 @@ export const sidebar = generateSidebar([
     collapsed: false,
   },
   {
-    documentRootPath: 'apps/docs/src',
+    documentRootPath: docsSrc,
     scanStartPath: 'ui',
     resolvePath: '/ui/',
     useTitleFromFrontmatter: true,
@@ -93,7 +98,7 @@ export const sidebar = generateSidebar([
     ],
   },
   {
-    documentRootPath: 'apps/docs/src',
+    documentRootPath: docsSrc,
     scanStartPath: 'standard',
     resolvePath: '/standard/',
     useTitleFromFrontmatter: true,
@@ -114,7 +119,7 @@ export const sidebar = generateSidebar([
     collapsed: false,
   },
   {
-    documentRootPath: 'apps/docs/src',
+    documentRootPath: docsSrc,
     scanStartPath: 'project',
     resolvePath: '/project/',
     useTitleFromFrontmatter: true,
