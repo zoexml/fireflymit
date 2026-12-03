@@ -18,7 +18,8 @@
     },
     // 类型检查任务
     "check-types": {
-      "dependsOn": ["^check-types"],
+      // 类型检查会解析工作区依赖的 dist 声明文件，先构建依赖
+      "dependsOn": ["^build", "^check-types"],
       "inputs": ["$TURBO_DEFAULT$", "tsconfig.json", "src/**/*.{ts,tsx,vue}"]
     },
     // 清理任务
