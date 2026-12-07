@@ -1,7 +1,7 @@
 {
   "name": "@fireflymit/ui",
   "type": "module",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "UI Components built with Vue3 - Element Plus",
   "author": "joet桀",
   "license": "MIT",
