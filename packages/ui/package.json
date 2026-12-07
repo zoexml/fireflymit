@@ -1,5 +1,6 @@
 {
   "name": "@fireflymit/ui",
+  "type": "module",
   "version": "0.1.4",
   "description": "UI Components built with Vue3 - Element Plus",
   "author": "joet桀",
@@ -67,23 +68,24 @@
     "registry": "https://registry.npmjs.org/"
   },
   "peerDependencies": {
-    "@vueuse/core": "^14.1.0",
+    "@vueuse/core": "^15.1.0",
     "element-plus": "^2.11.9",
     "vue": "^3.5.21"
   },
   "dependencies": {
     "@fireflymit/hooks": "workspace:*",
     "@fireflymit/utils": "workspace:*",
-    "@iconify/vue": "^5.0.0"
+    "@iconify/vue": "^5.0.6"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.1",
-    "@vitejs/plugin-vue-jsx": "^5.1.1",
-    "sass": "^1.93.2",
-    "unplugin-auto-import": "^20.2.0",
-    "unplugin-vue-components": "^29.1.0",
-    "vitest": "^4.0.14",
-    "vue": "^3.5.21",
-    "vue-tsc": "^3.1.5"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue-jsx": "^5.1.7",
+    "sass": "^1.108.2",
+    "typescript": "5.9.3",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-vue-components": "^32.1.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.0"
   }
 }

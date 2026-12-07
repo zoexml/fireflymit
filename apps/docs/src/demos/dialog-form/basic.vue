@@ -25,7 +25,7 @@ const items: FormItem[] = [
   { label: '启用', key: 'enabled', type: 'switch' },
 ]
 
-async function handleSubmit(values: Record<string, any>) {
+const handleSubmit = async (values: Record<string, any>) => {
   await new Promise(resolve => setTimeout(resolve, 600))
   log.value = `提交成功：${JSON.stringify(values)}`
 }

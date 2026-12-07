@@ -1,5 +1,5 @@
-import type { FireflyMitComponentName } from './components/names'
-import { componentNames } from './components/names'
+import type { FireflyMitComponentName } from './components/names.ts'
+import { componentNames } from './components/names.ts'
 
 export type { FireflyMitComponentName }
 

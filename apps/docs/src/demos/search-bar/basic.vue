@@ -48,11 +48,11 @@ const items: SearchFormItem[] = [
   { key: 'age', label: '年龄', type: 'number' },
 ]
 
-function handleSearch(params: Record<string, any>) {
+const handleSearch = (params: Record<string, any>) => {
   result.value = JSON.stringify(params, null, 2)
 }
 
-function handleReset() {
+const handleReset = () => {
   result.value = ''
 }
 </script>

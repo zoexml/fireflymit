@@ -32,11 +32,11 @@ const items: FormItem[] = [
   },
 ]
 
-function handleSubmit(values: Record<string, any>) {
+const handleSubmit = (values: Record<string, any>) => {
   result.value = JSON.stringify(values, null, 2)
 }
 
-function handleReset() {
+const handleReset = () => {
   result.value = ''
 }
 </script>

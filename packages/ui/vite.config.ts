@@ -12,7 +12,7 @@ import dts from 'vite-plugin-dts'
  * 参照 Element Plus 的做法：全量样式输出到 dist/index.css
  * 消费者使用: import '@fireflymit/ui/style.css'
  */
-function concatStylesPlugin(): Plugin {
+const concatStylesPlugin = (): Plugin => {
   const distDir = path.resolve(import.meta.dirname, 'dist')
 
   return {
@@ -50,6 +50,21 @@ function concatStylesPlugin(): Plugin {
   }
 }
 
+/**
+ * dist/lib 以 .js 输出 CJS，而包本身声明 "type": "module"，
+ * 因此在 CJS 产物目录写入 package.json 将其标记为 CommonJS，
+ * 保证 require 与 deep import 仍按 CJS 解析。
+ */
+const libCjsPackageJsonPlugin = (): Plugin => {
+  return {
+    name: 'lib-cjs-package-json',
+    generateBundle(options) {
+      if (options.format !== 'cjs') return
+      this.emitFile({ type: 'asset', fileName: 'package.json', source: '{"type":"commonjs"}\n' })
+    },
+  }
+}
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -60,6 +75,7 @@ export default defineConfig({
     vue(),
     vueJsx(),
     concatStylesPlugin(),
+    libCjsPackageJsonPlugin(),
     AutoImport({
       imports: [
         'vue',
@@ -72,7 +88,7 @@ export default defineConfig({
       // 入口源码目录
       entryRoot: './src',
       // 同时生成 ES 和 CJS 类型声明
-      outDir: ['dist/es', 'dist/lib'],
+      outDirs: ['dist/es', 'dist/lib'],
       tsconfigPath: './tsconfig.json',
       // 包含的文件类型
       include: ['src/**/*.{vue,ts,tsx}'],

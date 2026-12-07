@@ -11,11 +11,11 @@ const items: SearchFormItem[] = [
   { key: 'phone', label: '手机号', type: 'input', props: { placeholder: '请输入手机号', maxlength: 11 } },
 ]
 
-function handleSearch(params: Record<string, any>) {
+const handleSearch = (params: Record<string, any>) => {
   result.value = JSON.stringify(params, null, 2)
 }
 
-function handleReset() {
+const handleReset = () => {
   result.value = ''
 }
 </script>

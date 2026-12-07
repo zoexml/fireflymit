@@ -11,11 +11,11 @@ const items: FormItem[] = [
   { label: '手机号', key: 'phone', type: 'input', props: { placeholder: '请输入手机号', maxlength: 11 } },
 ]
 
-function handleSubmit(values: Record<string, any>) {
+const handleSubmit = (values: Record<string, any>) => {
   result.value = JSON.stringify(values, null, 2)
 }
 
-function handleReset() {
+const handleReset = () => {
   result.value = ''
 }
 </script>

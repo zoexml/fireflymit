@@ -4,11 +4,11 @@ import { ref } from 'vue'
 
 const log = ref('')
 
-function handleClick() {
+const handleClick = () => {
   log.value = '触发了 click（点击横幅）'
 }
 
-function handleButtonClick() {
+const handleButtonClick = () => {
   log.value = '触发了 buttonClick（点击按钮）'
 }
 </script>

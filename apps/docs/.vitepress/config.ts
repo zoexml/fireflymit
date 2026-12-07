@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { nav, sidebar } from './utils/index'
@@ -13,6 +14,18 @@ export default defineConfig({
   description: '物料库',
   srcDir: 'src',
   ignoreDeadLinks: true,
+  /**
+   * Vue 3.5.47 的 compiler-sfc 在解析导入类型时要求显式提供 fs。
+   * VitePress 内置的 @vitejs/plugin-vue@5 不会自动注入，这里补上。
+   */
+  vue: {
+    script: {
+      fs: {
+        fileExists: fs.existsSync,
+        readFile: file => fs.readFileSync(file, 'utf-8'),
+      },
+    },
+  },
   /**
    * 组件文档需要比默认 688px 更宽的画布：
    * Element Plus 栅格按视口断点计算，内容列过窄会把 4 列压成 154px。

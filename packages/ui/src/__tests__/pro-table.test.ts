@@ -89,7 +89,7 @@ describe('pro table helpers', () => {
 
 const DEFAULT_COLUMNS_STATE = { age: { show: true } }
 
-function loadWithStoredValue(storedValue: string | null) {
+const loadWithStoredValue = (storedValue: string | null) => {
   const originWindow = globalThis.window
 
   Object.defineProperty(globalThis, 'window', {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Slots } from 'vue'
 import type { DialogFormEmits, FormPanelExpose } from './DialogForm.types'
-import { ElButton, ElDialog } from 'element-plus'
+import { ElDialog } from 'element-plus'
 import { computed, useSlots, useTemplateRef } from 'vue'
-import { createNamespace } from '~/_utils'
+import { createNamespace, toCssLength } from '~/_utils'
+import FormFooter from '../_shared/FormFooter.vue'
 import ProForm from '../ProForm/ProForm.vue'
 import { dialogFormProps } from './DialogForm.types'
 
@@ -24,7 +25,9 @@ const formSlotNames = computed<string[]>(() =>
   Object.keys(slots).filter((slotName: string) => !['default', 'footer', 'form'].includes(slotName)),
 )
 
-const isSubmitDisabled = computed(() => props.disabledSubmit || submitting.value)
+const dialogStyle = computed(() => ({
+  maxHeight: toCssLength(props.maxHeight),
+}))
 
 const getOutput = () => formRef.value?.getOutput() ?? { ...formModel.value }
 
@@ -86,10 +89,12 @@ defineExpose({
 <template>
   <ElDialog
     v-model="visible"
+    :align-center="alignCenter"
     :class="className"
     :destroy-on-close="destroyOnClose"
     :title="title"
     :width="width"
+    :style="dialogStyle"
     v-bind="$attrs"
     @close="emit('close')"
     @closed="handleClosed"
@@ -119,61 +124,63 @@ defineExpose({
     </section>
 
     <template v-if="showFooter" #footer>
-      <slot
-        name="footer"
-        :cancel="handleCancel"
-        :form="formModel"
-        :loading="submitting"
-        :reset="handleReset"
-        :submit="handleSubmit"
-      >
-        <div :class="bem('__footer')">
-          <ElButton v-if="showCancel" @click="handleCancel">
-            {{ cancelText }}
-          </ElButton>
-          <ElButton v-if="showReset" @click="handleReset">
-            {{ resetText }}
-          </ElButton>
-          <ElButton
-            v-if="showSubmit"
-            type="primary"
-            :disabled="isSubmitDisabled"
+      <div :class="bem('__footer')">
+        <slot
+          name="footer"
+          :cancel="handleCancel"
+          :form="formModel"
+          :loading="submitting"
+          :reset="handleReset"
+          :submit="handleSubmit"
+        >
+          <FormFooter
+            :cancel-text="cancelText"
+            :disabled-submit="disabledSubmit"
             :loading="submitting"
-            @click="handleSubmit"
-          >
-            {{ submitText }}
-          </ElButton>
-        </div>
-      </slot>
+            :reset-text="resetText"
+            :show-cancel="showCancel"
+            :show-reset="showReset"
+            :show-submit="showSubmit"
+            :submit-text="submitText"
+            @cancel="handleCancel"
+            @reset="handleReset"
+            @submit="handleSubmit"
+          />
+        </slot>
+      </div>
     </template>
   </ElDialog>
 </template>
 
 <style lang="scss">
+@use '../../styles/mixins' as *;
+
 .ffm-dialog-form {
-  overflow: hidden;
-  border: 1px solid var(--el-border-color-extra-light);
-  border-radius: 10px;
-  box-shadow: 0 18px 54px rgb(15 23 42 / 20%);
+  // Element Plus 在 .el-dialog 上默认有 16px 内边距，会把 header/footer 的分隔线
+  // 和背景一起向内缩；这里交给组件自己的 header/body/footer 内边距控制。
+  // 提高一层 specificity，避免文档站等 CSS 顺序不同时被 .el-dialog 覆盖。
+  &.el-dialog {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--el-border-color-extra-light);
+    border-radius: 10px;
+    box-shadow: 0 18px 54px rgb(15 23 42 / 20%);
+  }
 
   &__body {
-    padding: 6px 24px 4px;
+    padding: 0 24px 4px;
   }
 
   &__footer {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    padding: 16px 24px 20px;
-    background-color: var(--el-bg-color);
-    border-top: 1px solid var(--el-border-color-lighter);
+    @include form-footer(16px);
   }
 
   .el-dialog__header {
-    padding: 20px 24px 14px;
+    flex-shrink: 0;
+    padding: 20px 16px 8px;
     margin-right: 0;
-    background: linear-gradient(180deg, var(--el-fill-color-extra-light) 0%, var(--el-bg-color) 100%);
-    border-bottom: 1px solid var(--el-border-color-extra-light);
   }
 
   .el-dialog__title {
@@ -184,17 +191,21 @@ defineExpose({
   }
 
   .el-dialog__headerbtn {
-    top: 6px;
+    top: 10px;
     right: 8px;
     width: 44px;
     height: 44px;
   }
 
   .el-dialog__body {
-    padding: 14px 0 10px;
+    flex: 1;
+    min-height: 0;
+    padding: 8px 0 10px;
+    overflow: auto;
   }
 
   .el-dialog__footer {
+    flex-shrink: 0;
     padding: 0;
   }
 

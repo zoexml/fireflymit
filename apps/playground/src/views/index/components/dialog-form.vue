@@ -32,6 +32,12 @@ const items = [
 
 const sleep = (time = 800) => new Promise(resolve => setTimeout(resolve, time))
 
+const formAttrs = {
+  rules: {
+    name: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
+  },
+}
+
 const handleSubmit = async (values: Record<string, any>) => {
   await sleep()
   submitted.value = JSON.stringify(values, null, 2)
@@ -71,7 +77,7 @@ const handleSubmit = async (values: Record<string, any>) => {
       title="新增用户"
       :items="items"
       :submit="handleSubmit"
-      :form-attrs="{ rules: { name: [{ required: true, message: '请输入用户名', trigger: 'blur' }] } }"
+      :form-attrs="formAttrs"
     />
   </section>
 </template>
