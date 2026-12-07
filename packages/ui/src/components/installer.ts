@@ -11,7 +11,7 @@ const components = Object.values(componentModules)
   .map(module => module.default)
   .filter((component): component is Component & { name: string } => Boolean(component.name))
 
-export function installer(app: App) {
+export const installer = (app: App) => {
   // const componentNames = components.map(component => component.name)
   // console.info('[@fireflymit/ui] registering components:', componentNames)
 

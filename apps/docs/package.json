@@ -16,10 +16,10 @@
   },
   "dependencies": {
     "@fireflymit/ui": "workspace:*",
-    "element-plus": "^2.11.9",
-    "vue": "3.5.46"
+    "element-plus": "^2.14.9",
+    "vue": "3.5.47"
   },
   "devDependencies": {
-    "vitepress-sidebar": "^1.25.0"
+    "vitepress-sidebar": "^1.41.0"
   }
 }

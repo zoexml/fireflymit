@@ -51,7 +51,6 @@ const handlePass = (seconds: number) => {
         <FDragVerify
           ref="fixedDragVerifyRef"
           v-model="fixedPassed"
-          :width="320"
           text="固定 320px 宽度"
           success-text="验证通过"
           @pass-callback="handlePass"

@@ -4,13 +4,17 @@ title: DrawerForm 抽屉表单
 
 # DrawerForm 抽屉表单
 
-在 `ElDrawer` 中内置 `ProForm`，交互与 `DialogForm` 一致，区别是支持抽屉方向与宽度。
+在 `ElDrawer` 中内置 `ProForm`，交互与 `DialogForm` 一致，区别是支持抽屉方向与宽度；布局默认按较窄的 480px 抽屉使用单列、右侧标签。
 
 ## 基础用法
 
 `v-model` 控制显隐，`v-model:form` 绑定表单数据，`direction` / `size` 控制抽屉位置与尺寸。
 
 <Demo name="drawer-form/basic" title="从右侧滑出的编辑表单" description="需要在浏览器中点击按钮打开抽屉。" />
+
+## 底部按钮
+
+默认只有「取消 / 确认」两个按钮，文字、显隐和 `footer` 自定义插槽与 [DialogForm](./dialog-form) 完全一致。
 
 ## Props
 
@@ -23,7 +27,7 @@ title: DrawerForm 抽屉表单
 | `span`           | `number`                            | `24`      | 每列宽度（基于 24 栅格）                  |
 | `gutter`         | `number`                            | `12`      | 栅格间距                                  |
 | `labelPosition`  | `'left' \| 'right' \| 'top'`        | `'right'` | 标签位置                                  |
-| `labelWidth`     | `string \| number`                  | `'70px'`  | 标签宽度                                  |
+| `labelWidth`     | `string \| number`                  | `'80px'`  | 标签宽度                                  |
 | `formAttrs`      | `Record<string, any>`               | `{}`      | 透传给内部 ProForm 的属性                 |
 | `submit`         | `(values) => Promise<void> \| void` | —         | 提交处理函数，返回 Promise 时自动 loading |
 | `closeOnSuccess` | `boolean`                           | `true`    | 提交成功后是否关闭抽屉                    |
@@ -33,11 +37,11 @@ title: DrawerForm 抽屉表单
 | `sanitizeOutput` | `Partial<SanitizeOutputOptions>`    | `{}`      | 提交前的空值清洗规则                      |
 | `showFooter`     | `boolean`                           | `true`    | 是否显示底部按钮区                        |
 | `showCancel`     | `boolean`                           | `true`    | 是否显示取消按钮                          |
-| `showReset`      | `boolean`                           | `true`    | 是否显示重置按钮                          |
+| `showReset`      | `boolean`                           | `false`   | 是否显示重置按钮（默认只有取消 / 确认）   |
 | `showSubmit`     | `boolean`                           | `true`    | 是否显示提交按钮                          |
 | `cancelText`     | `string`                            | `'取消'`  | 取消按钮文本                              |
 | `resetText`      | `string`                            | `'重置'`  | 重置按钮文本                              |
-| `submitText`     | `string`                            | `'确定'`  | 提交按钮文本                              |
+| `submitText`     | `string`                            | `'确认'`  | 提交按钮文本                              |
 
 ### v-model
 

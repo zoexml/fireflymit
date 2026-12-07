@@ -20,15 +20,7 @@ const buttonColor = computed(() => props.buttonConfig?.color ?? 'var(--el-color-
 const buttonTextColor = computed(() => props.buttonConfig?.textColor ?? 'var(--el-text-color-primary)')
 const buttonRadius = computed(() => props.buttonConfig?.radius ?? '6px')
 
-// 流星数据
-const meteors = ref<BannerMeteor[]>([])
-onMounted(() => {
-  if (props.meteorConfig?.enabled) {
-    meteors.value = generateMeteors(props.meteorConfig?.count ?? 10)
-  }
-})
-
-function generateMeteors(count: number): BannerMeteor[] {
+const generateMeteors = (count: number): BannerMeteor[] => {
   const segmentWidth = 100 / count
   return Array.from({ length: count }, (_, index) => {
     const segmentStart = index * segmentWidth
@@ -41,6 +33,14 @@ function generateMeteors(count: number): BannerMeteor[] {
     }
   })
 }
+
+// 流星数据
+const meteors = ref<BannerMeteor[]>([])
+onMounted(() => {
+  if (props.meteorConfig?.enabled) {
+    meteors.value = generateMeteors(props.meteorConfig?.count ?? 10)
+  }
+})
 </script>
 
 <template>

@@ -15,12 +15,12 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@commitlint/cli": "^19.8.1"
+    "@commitlint/cli": "^21.3.0"
   },
   "dependencies": {
-    "@commitlint/config-conventional": "^19.8.1"
+    "@commitlint/config-conventional": "^21.3.0"
   },
   "devDependencies": {
-    "vitest": "^4.0.14"
+    "vitest": "^5.1.2"
   }
 }

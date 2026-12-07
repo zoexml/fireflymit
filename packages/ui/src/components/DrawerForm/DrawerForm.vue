@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Slots } from 'vue'
 import type { DrawerFormEmits, FormPanelExpose } from './DrawerForm.types'
-import { ElButton, ElDrawer } from 'element-plus'
+import { ElDrawer } from 'element-plus'
 import { computed, useSlots, useTemplateRef } from 'vue'
 import { createNamespace } from '~/_utils'
+import FormFooter from '../_shared/FormFooter.vue'
 import ProForm from '../ProForm/ProForm.vue'
 import { drawerFormProps } from './DrawerForm.types'
 
@@ -23,8 +24,6 @@ const [className, bem] = createNamespace('drawer-form')
 const formSlotNames = computed<string[]>(() =>
   Object.keys(slots).filter((slotName: string) => !['default', 'footer', 'form'].includes(slotName)),
 )
-
-const isSubmitDisabled = computed(() => props.disabledSubmit || submitting.value)
 
 const getOutput = () => formRef.value?.getOutput() ?? { ...formModel.value }
 
@@ -129,21 +128,19 @@ defineExpose({
           :reset="handleReset"
           :submit="handleSubmit"
         >
-          <ElButton v-if="showCancel" @click="handleCancel">
-            {{ cancelText }}
-          </ElButton>
-          <ElButton v-if="showReset" @click="handleReset">
-            {{ resetText }}
-          </ElButton>
-          <ElButton
-            v-if="showSubmit"
-            type="primary"
-            :disabled="isSubmitDisabled"
+          <FormFooter
+            :cancel-text="cancelText"
+            :disabled-submit="disabledSubmit"
             :loading="submitting"
-            @click="handleSubmit"
-          >
-            {{ submitText }}
-          </ElButton>
+            :reset-text="resetText"
+            :show-cancel="showCancel"
+            :show-reset="showReset"
+            :show-submit="showSubmit"
+            :submit-text="submitText"
+            @cancel="handleCancel"
+            @reset="handleReset"
+            @submit="handleSubmit"
+          />
         </slot>
       </footer>
     </section>
@@ -151,8 +148,12 @@ defineExpose({
 </template>
 
 <style lang="scss">
+@use '../../styles/mixins' as *;
+
 .ffm-drawer-form {
-  box-shadow: -16px 0 42px rgb(15 23 42 / 14%);
+  &.el-drawer {
+    box-shadow: -16px 0 42px rgb(15 23 42 / 14%);
+  }
 
   &__panel {
     display: flex;
@@ -169,22 +170,14 @@ defineExpose({
   }
 
   &__footer {
-    display: flex;
-    flex-shrink: 0;
-    gap: 8px;
-    justify-content: flex-end;
-    padding: 16px 24px;
-    background-color: var(--el-bg-color);
-    border-top: 1px solid var(--el-border-color-lighter);
-    box-shadow: 0 -8px 20px rgb(15 23 42 / 4%);
+    @include form-footer(16px 24px);
   }
 
   .el-drawer__header {
     align-items: center;
     padding: 20px 24px 16px;
     margin-bottom: 0;
-    background: linear-gradient(180deg, var(--el-fill-color-extra-light) 0%, var(--el-bg-color) 100%);
-    border-bottom: 1px solid var(--el-border-color-extra-light);
+    border-bottom: 1px solid var(--el-border-color-lighter);
   }
 
   .el-drawer__title {

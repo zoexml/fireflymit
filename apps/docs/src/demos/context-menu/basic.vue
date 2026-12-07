@@ -20,11 +20,11 @@ const menuItems: MenuItemType[] = [
   { key: 'delete', label: '删除', disabled: true },
 ]
 
-function openMenu(event: MouseEvent) {
+const openMenu = (event: MouseEvent) => {
   menuRef.value?.show(event)
 }
 
-function handleSelect(item: MenuItemType) {
+const handleSelect = (item: MenuItemType) => {
   selected.value = `选中：${item.label}（${item.key}）`
 }
 </script>

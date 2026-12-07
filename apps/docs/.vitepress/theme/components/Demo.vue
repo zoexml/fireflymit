@@ -106,7 +106,7 @@ async function copySource() {
 
     <details v-if="source" class="ffm-demo__source" :open="defaultOpen">
       <summary class="ffm-demo__summary">
-        查看源码
+        使用示例
       </summary>
       <div class="ffm-demo__code">
         <button class="ffm-demo__copy" type="button" @click="copySource">
@@ -129,8 +129,8 @@ async function copySource() {
 
 .ffm-demo__header {
   padding: 12px 20px;
-  border-bottom: 1px solid var(--vp-c-divider);
   background-color: var(--vp-c-bg-alt);
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
 .ffm-demo__title {
@@ -187,8 +187,8 @@ async function copySource() {
 }
 
 .ffm-demo__code pre {
-  margin: 0;
   padding: 16px 20px;
+  margin: 0;
   overflow-x: auto;
   font-family: var(--vp-font-family-mono);
   font-size: 13px;

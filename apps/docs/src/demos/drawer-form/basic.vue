@@ -25,7 +25,7 @@ const items: FormItem[] = [
   },
 ]
 
-function handleSubmit(values: Record<string, any>) {
+const handleSubmit = (values: Record<string, any>) => {
   log.value = `提交成功：${JSON.stringify(values)}`
 }
 </script>

@@ -28,7 +28,7 @@ const data: OrderRow[] = Array.from({ length: 23 }, (_, index) => ({
 
 const pageInfo = ref('第 1 页')
 
-function handlePaginationChange(payload: ProTablePaginationChange) {
+const handlePaginationChange = (payload: ProTablePaginationChange) => {
   pageInfo.value = `第 ${payload.currentPage} 页，每页 ${payload.pageSize} 条`
 }
 </script>

@@ -5,12 +5,12 @@ import { ref } from 'vue'
 const visible = ref(true)
 const closed = ref(false)
 
-function handleClose() {
+const handleClose = () => {
   closed.value = true
   visible.value = false
 }
 
-function restore() {
+const restore = () => {
   closed.value = false
   visible.value = true
 }

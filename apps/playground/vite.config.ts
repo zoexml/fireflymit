@@ -5,11 +5,11 @@ import Unocss from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
-import { VueRouterAutoImports } from 'unplugin-vue-router'
-import VueRouter from 'unplugin-vue-router/vite'
 import { defineConfig } from 'vite'
 import MetaLayouts from 'vite-plugin-vue-meta-layouts'
-import { FireflyMitResolver } from '../../packages/ui/src/resolver'
+import { VueRouterAutoImports } from 'vue-router/unplugin'
+import VueRouter from 'vue-router/vite'
+import { FireflyMitResolver } from '../../packages/ui/src/resolver.ts'
 
 const root = import.meta.dirname
 const resolveRoot = (path: string) => resolve(root, path)
@@ -32,6 +32,8 @@ export default defineConfig({
       dts: './src/types/typed-router.d.ts',
       exclude: ['**/components/**/*.vue'],
       extensions: ['.vue'],
+      // 显式声明，避免 vue-router 下一主版本默认值变更触发告警
+      caseSensitive: false,
     }),
     MetaLayouts(),
     AutoImport({

@@ -10,7 +10,8 @@ describe('drag verify sizing', () => {
   })
 
   it('keeps numeric width compatible with pixel sizing', () => {
-    expect(toCssLength(250)).toBe('250px')
+    expect(dragVerifyProps.width.default).toBe(320)
+    expect(toCssLength(320)).toBe('320px')
     expect(toCssLength('320px')).toBe('320px')
   })
 

@@ -6,7 +6,7 @@
  *
  */
 
-export function createNamespace(name: string): [string, (...mods: string[]) => string] {
+export const createNamespace = (name: string): [string, (...mods: string[]) => string] => {
   const prefixedName = `ffm-${name}`
 
   const bem = (...mods: string[]) => {
