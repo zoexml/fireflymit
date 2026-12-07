@@ -351,8 +351,6 @@ importers:
         specifier: ^3.4.0
         version: 3.4.0(typescript@5.9.3)
 
-  packages/ui/dist/lib: {}
-
   packages/uno-preset:
     devDependencies:
       unocss:
