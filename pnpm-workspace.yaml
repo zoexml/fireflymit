@@ -1,5 +1,6 @@
 packages:
-  - packages/** # ui库、工具库, cli等相关库
+  - packages/* # 一级库包（ui / hooks / utils / uno-preset / scaffold）
+  - packages/lint-configs/* # lint 配置包
   - apps/* # 应用（playground、docs）
 
 # 安全修复：父包把传递依赖精确锁死在有漏洞的版本上，只能通过 overrides 提升
