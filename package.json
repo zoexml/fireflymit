@@ -25,7 +25,8 @@
     "pnpm": ">=10"
   },
   "workspaces": [
-    "packages/**",
+    "packages/*",
+    "packages/lint-configs/*",
     "apps/*"
   ],
   "scripts": {
