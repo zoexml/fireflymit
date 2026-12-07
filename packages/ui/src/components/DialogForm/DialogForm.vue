@@ -209,7 +209,9 @@ defineExpose({
     padding: 0;
   }
 
-  .ffm-form {
+  // ProForm 的 scoped 样式权重与这里相同（.ffm-form[data-v]），且打包后排在后面；
+  // 重复类名提高权重，确保弹窗内始终使用透明底、无内边距。
+  .ffm-form.ffm-form {
     padding: 0;
     background-color: transparent;
   }
