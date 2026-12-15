@@ -68,7 +68,7 @@ fireflymit/
 
 **包导出**
 
-- `@fireflymit/ui` - 主 UI 组件库（15 个组件：ProForm、ProTable、SearchBar、DialogForm、DrawerForm、Upload、DragVerify、Avatar、Badge、Banner 等）
+- `@fireflymit/ui` - 主 UI 组件库（16 个组件：ProForm、ProTable、SearchBar、DialogForm、DrawerForm、Upload、DragVerify、Avatar、Badge、Banner、EmptyState 等）
 - `@fireflymit/hooks` - Vue composables（`useChildren`、`useCompRef`、`useLockScroll`）与指令（`vClickOutside`、`vCopy`、`vDebounce`、`vThrottle`、`vLazyLoad`、`vLongpress`、`vRipple`、`vEmoji`、`vInput`）
 - `@fireflymit/utils` - 工具函数（`array`、`date`、`dev`、`dom`、`string`、`tools`、`validate`）
 - `@fireflymit/uno-preset` - 与 Element Plus 对齐设计令牌的 UnoCSS 预设

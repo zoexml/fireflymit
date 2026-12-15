@@ -14,6 +14,7 @@ export const componentNames = [
   'DialogForm',
   'DragVerify',
   'DrawerForm',
+  'EmptyState',
   'ProForm',
   'ProTable',
   'SearchBar',

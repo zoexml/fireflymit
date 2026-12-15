@@ -18,6 +18,7 @@ import {
 } from 'element-plus'
 import { computed, defineComponent, h, shallowRef, useAttrs, useSlots, watch } from 'vue'
 import { createNamespace, toCssLength } from '~/_utils'
+import EmptyState from '../EmptyState/EmptyState.vue'
 import SvgIcon from '../SvgIcon/SvgIcon.vue'
 import { proTableProps } from './ProTable.types'
 import {
@@ -402,7 +403,7 @@ const handleDensityChange = (size: ProTableSize) => {
 
       <template #empty>
         <slot name="empty">
-          暂无数据
+          <EmptyState size="small" />
         </slot>
       </template>
     </ElTable>

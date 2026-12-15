@@ -6,6 +6,7 @@ import CountTo from './count-to.vue'
 import DialogForm from './dialog-form.vue'
 import DragVerify from './drag-verify.vue'
 import DrawerForm from './drawer-form.vue'
+import EmptyState from './empty-state.vue'
 import ProForm from './pro-form.vue'
 import ProTable from './pro-table.vue'
 import SearchBar from './search-bar.vue'
@@ -22,6 +23,7 @@ export const componentMap = {
   DialogForm,
   DragVerify,
   DrawerForm,
+  EmptyState,
   ProForm,
   ProTable,
   SearchBar,
@@ -39,6 +41,7 @@ export const components = [
   { label: 'DialogForm', value: 'DialogForm' },
   { label: 'DragVerify', value: 'DragVerify' },
   { label: 'DrawerForm', value: 'DrawerForm' },
+  { label: 'EmptyState', value: 'EmptyState' },
   { label: 'ProForm', value: 'ProForm' },
   { label: 'ProTable', value: 'ProTable' },
   { label: 'SearchBar', value: 'SearchBar' },

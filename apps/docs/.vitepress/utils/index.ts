@@ -89,6 +89,7 @@ export const sidebar = generateSidebar([
       'dialog-form.md',
       'drag-verify.md',
       'drawer-form.md',
+      'empty-state.md',
       'pro-form.md',
       'pro-table.md',
       'search-bar.md',

@@ -107,6 +107,7 @@ import '@fireflymit/ui/style.css'
 | `DialogForm`  | 弹窗表单，内置提交状态、校验和重置流程     |
 | `DragVerify`  | 拖拽验证滑块                               |
 | `DrawerForm`  | 抽屉表单，适合编辑和详情类业务流程         |
+| `EmptyState`  | 空状态与异常态，基于 ElEmpty 封装          |
 | `ProForm`     | 高级表单生成器，支持多种字段类型           |
 | `SearchBar`   | 搜索栏，支持展开/收起                      |
 | `SvgIcon`     | Iconify SVG 图标组件                       |

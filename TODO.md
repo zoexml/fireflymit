@@ -8,7 +8,7 @@
 - [ ] **P1** 统一包治理：LICENSE、README、PR/issue 模板（现有 `pull_reuqest_template.md` 文件名拼写错误）、CODEOWNERS、SECURITY
 - [ ] **P2** 测试深化：utils/hooks 边界输入、组件 props/事件、关键交互 E2E、视觉回归
 - [ ] **P2** 文档补全：Resolver 接入、主题变量、FAQ、CardBanner 演示页、发布通道说明
-- [ ] **P3** 新业务组件：PageContainer、EmptyState、ImagePreview、CopyButton
+- [ ] **P3** 新业务组件：PageContainer、ImagePreview、CopyButton（EmptyState 已完成）
 
 ## 已完成
 
@@ -20,7 +20,8 @@
 - [x] 样式工具链统一：Stylelint 根配置（忽略规则单一来源）、pre-commit 与 CI 接入；移除独立 Prettier
 - [x] 测试基础设施：8 个包接入 vitest（76 个用例），CI 执行；`check-types` / `test` 自动先构建依赖
 - [x] 文档站导航：Hooks / Utils 入口、组件文档置顶、相关链接精简
-- [x] UI 组件文档导航与组件总览页（`/ui/` 15 个组件页）
+- [x] UI 组件文档导航与组件总览页（`/ui/` 16 个组件页）
+- [x] 业务组件：EmptyState（基于 ElEmpty 封装；ProTable 空态默认接入）
 - [x] 组件 Props / Events / Slots / 实例方法文档
 - [x] Hooks、Directives、Utils 的 API 文档页
 - [x] `@fireflymit/utils` 全部导出文档（`/tools/utils/`）
@@ -50,7 +51,6 @@
 
 - [ ] 新增业务组件
   - [ ] `PageContainer`：页面标题、面包屑、操作区、内容区布局
-  - [ ] `EmptyState`：空状态、异常状态、操作按钮
   - [ ] `ImagePreview`：图片预览、缩放、旋转、列表切换
   - [ ] `CopyButton`：文本复制、反馈提示、禁用态
 - [ ] 已有组件能力补强
@@ -65,7 +65,7 @@
   - [ ] `SvgIcon`：本地图标集合、尺寸/颜色继承、加载失败提示
   - [ ] `TextScroll`：横向/纵向、暂停、速度配置、多条数据队列
 - [ ] 组件工程规范
-  - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构（结构与文档 15/15 已统一；演示 14/15，组件级测试待补）
+  - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构（结构与文档 16/16 已统一；演示 15/16，组件级测试待补）
   - [ ] 统一组件、事件、插槽和 CSS 变量命名
   - [ ] 组件废弃策略与 breaking change 记录方式
 
@@ -98,7 +98,7 @@
   - [ ] peerDependencies 兼容范围文档：Vue、Element Plus、@vueuse/core
 - [ ] 开发体验
   - [ ] `pnpm dev:play` / `pnpm dev:docs` 本地调试说明
-  - [ ] playground 补齐剩余组件可交互页面（当前 14/15，缺 CardBanner）
+  - [ ] playground 补齐剩余组件可交互页面（当前 15/16，缺 CardBanner）
   - [ ] CONTRIBUTING.md 贡献指南
 - [ ] 仓库治理
   - [ ] 统一包内 README、LICENSE、CHANGELOG、exports、files 字段（当前所有包缺 LICENSE）
@@ -123,6 +123,6 @@
 ### 版本路线图
 
 - [ ] `0.1.x`：完善已有组件、Resolver、文档与基础测试（大部分已完成，待收尾）
-- [ ] `0.2.x`：新增 PageContainer、EmptyState、ImagePreview 等高频业务组件
+- [ ] `0.2.x`：新增 PageContainer、ImagePreview 等高频业务组件（EmptyState 已完成）
 - [ ] `0.3.x`：完善主题系统、暗色模式、UnoCSS preset 与视觉回归
 - [ ] `1.0.0`：稳定 API、补齐文档、明确兼容性与迁移策略

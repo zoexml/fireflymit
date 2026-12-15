@@ -17,6 +17,7 @@ title: 组件文档
 | [DialogForm 弹窗表单](./dialog-form)   | 弹窗内嵌 ProForm，统一提交与重置  |
 | [DragVerify 滑动验证](./drag-verify)   | 拖动滑块完成验证                  |
 | [DrawerForm 抽屉表单](./drawer-form)   | 抽屉内嵌 ProForm                  |
+| [EmptyState 空状态](./empty-state)     | 基于 ElEmpty 的预设空状态与异常态 |
 | [ProForm 表单](./pro-form)             | 配置驱动的表单                    |
 | [ProTable 表格](./pro-table)           | 配置驱动的表格，含工具栏与分页    |
 | [SearchBar 搜索栏](./search-bar)       | 表格查询条件表单，支持折叠与插槽  |
