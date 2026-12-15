@@ -1,5 +1,12 @@
 # @fireflymit/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- d627cd4: DrawerForm 与 DialogForm 视觉对齐：标题区 padding（`20px 16px 8px`）、关闭按钮（44×44、图标 16px、默认 info 色、hover 变主色）、内容区与页脚 padding 统一；`labelPosition` 默认值由 `'right'` 改为 `'top'`，与 DialogForm 一致，依赖旧默认值的项目需要显式传 `label-position="right"`。
+- 99100ab: 新增 `EmptyState` 空状态组件：基于 Element Plus `ElEmpty` 封装，提供 `empty` / `search` / `error` / `network` / `permission` 五种预设状态、三档尺寸与主副文案；`ProTable` 空态默认改用 `EmptyState`（`size="small"`）。
+
 ## 0.2.1
 
 ### Patch Changes
