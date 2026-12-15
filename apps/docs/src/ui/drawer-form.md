@@ -4,7 +4,7 @@ title: DrawerForm 抽屉表单
 
 # DrawerForm 抽屉表单
 
-在 `ElDrawer` 中内置 `ProForm`，交互与 `DialogForm` 一致，区别是支持抽屉方向与宽度；布局默认按较窄的 480px 抽屉使用单列、右侧标签。
+在 `ElDrawer` 中内置 `ProForm`，交互与 `DialogForm` 一致，区别是支持抽屉方向与宽度；布局默认按较窄的 480px 抽屉使用单列、顶部标签，与 `DialogForm` 的标签位置一致。
 
 ## 基础用法
 
@@ -26,7 +26,7 @@ title: DrawerForm 抽屉表单
 | `items`          | `FormItem[]`                        | `[]`      | 表单字段配置，字段结构同 ProForm          |
 | `span`           | `number`                            | `24`      | 每列宽度（基于 24 栅格）                  |
 | `gutter`         | `number`                            | `12`      | 栅格间距                                  |
-| `labelPosition`  | `'left' \| 'right' \| 'top'`        | `'right'` | 标签位置                                  |
+| `labelPosition`  | `'left' \| 'right' \| 'top'`        | `'top'`   | 标签位置                                  |
 | `labelWidth`     | `string \| number`                  | `'80px'`  | 标签宽度                                  |
 | `formAttrs`      | `Record<string, any>`               | `{}`      | 透传给内部 ProForm 的属性                 |
 | `submit`         | `(values) => Promise<void> \| void` | —         | 提交处理函数，返回 Promise 时自动 loading |

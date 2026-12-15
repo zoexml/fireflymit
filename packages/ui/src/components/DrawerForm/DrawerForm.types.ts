@@ -11,7 +11,7 @@ export const drawerFormProps = {
   formAttrs: { type: Object as PropType<Record<string, any>>, default: () => ({}) },
   gutter: { type: Number, default: 12 },
   items: { type: Array as PropType<FormItem[]>, default: () => [] },
-  labelPosition: { type: String as PropType<'left' | 'right' | 'top'>, default: 'right' },
+  labelPosition: { type: String as PropType<'left' | 'right' | 'top'>, default: 'top' },
   labelWidth: { type: [String, Number] as PropType<string | number>, default: '80px' },
   resetOnClosed: { type: Boolean, default: true },
   resetText: { type: String, default: '重置' },

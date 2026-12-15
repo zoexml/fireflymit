@@ -165,17 +165,19 @@ defineExpose({
   &__body {
     flex: 1;
     min-height: 0;
-    padding: 22px 24px 28px;
+
+    // 与 DialogForm 内容区的有效内边距一致：.el-dialog__body 的 8px 0 10px + __body 的 0 24px 4px
+    padding: 8px 24px 14px;
     overflow: auto;
   }
 
   &__footer {
-    @include form-footer(16px 24px);
+    @include form-footer(16px);
   }
 
   .el-drawer__header {
     align-items: center;
-    padding: 20px 24px 16px;
+    padding: 20px 16px 8px;
     margin-bottom: 0;
     border-bottom: 1px solid var(--el-border-color-lighter);
   }
@@ -187,15 +189,19 @@ defineExpose({
     color: var(--el-text-color-primary);
   }
 
+  // 与 DialogForm 的 .el-dialog__headerbtn 对齐：44×44、距右 8px、图标 16px、默认 info 色。
+  // 按钮留在 flex 行内，用负外边距抵消自身高度，避免把标题区撑高。
+  // hover / focus 变主色由 Element Plus 的 .el-drawer__close-btn:hover i 规则负责。
   .el-drawer__close-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: var(--el-fill-color-light);
-    }
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: -10px -8px -10px 0;
+    font-size: 16px;
+    color: var(--el-color-info);
   }
 
   .el-drawer__body {
@@ -229,12 +235,13 @@ defineExpose({
     width: 100% !important;
 
     &__body {
-      padding: 18px 16px 24px;
+      // 与 DialogForm 移动端的有效内边距一致：.el-dialog__body 的 8px 0 10px + __body 的 4px 16px 0
+      padding: 12px 16px 10px;
     }
 
     &__footer {
       flex-wrap: wrap;
-      padding: 14px 16px;
+      padding: 14px 16px 16px;
 
       .el-button {
         flex: 1;
