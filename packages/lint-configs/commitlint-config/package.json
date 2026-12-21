@@ -19,8 +19,5 @@
   },
   "dependencies": {
     "@commitlint/config-conventional": "^21.3.0"
-  },
-  "devDependencies": {
-    "vitest": "^5.1.2"
   }
 }

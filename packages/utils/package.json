@@ -28,8 +28,5 @@
     "build": "unbuild",
     "release": "pnpm publish --no-git-checks",
     "test": "vitest run"
-  },
-  "devDependencies": {
-    "vitest": "^5.1.2"
   }
 }
