@@ -5,8 +5,10 @@
 ## 安装
 
 ```bash
-pnpm add @fireflymit/ui element-plus
+pnpm add @fireflymit/ui element-plus @vueuse/core
 ```
+
+> `@fireflymit/ui` 的 peerDependencies 需要 Vue 3、Element Plus 与 `@vueuse/core`。
 
 ## 使用方式
 
@@ -97,22 +99,24 @@ import '@fireflymit/ui/style.css'
 
 ## 组件列表
 
-| 组件          | 说明                                       |
-| ------------- | ------------------------------------------ |
-| `Badge`       | 状态徽章，带颜色圆点和文本标签             |
-| `Banner`      | 横幅组件，支持标题、副标题、按钮和流星动画 |
-| `CardBanner`  | 卡片式横幅，适合图文展示和操作按钮         |
-| `ContextMenu` | 右键上下文菜单，支持嵌套子菜单             |
-| `CountTo`     | 数字滚动动画组件                           |
-| `DialogForm`  | 弹窗表单，内置提交状态、校验和重置流程     |
-| `DragVerify`  | 拖拽验证滑块                               |
-| `DrawerForm`  | 抽屉表单，适合编辑和详情类业务流程         |
-| `EmptyState`  | 空状态与异常态，基于 ElEmpty 封装          |
-| `ProForm`     | 高级表单生成器，支持多种字段类型           |
-| `SearchBar`   | 搜索栏，支持展开/收起                      |
-| `SvgIcon`     | Iconify SVG 图标组件                       |
-| `TextScroll`  | 文字滚动公告组件                           |
-| `Upload`      | 文件上传组件，支持拖拽、校验、进度和重试   |
+| 组件          | 说明                                               |
+| ------------- | -------------------------------------------------- |
+| `Avatar`      | 头像组件，支持图片、文字占位与形状配置             |
+| `Badge`       | 状态徽章，带颜色圆点和文本标签                     |
+| `Banner`      | 横幅组件，支持标题、副标题、按钮和流星动画         |
+| `CardBanner`  | 卡片式横幅，适合图文展示和操作按钮                 |
+| `ContextMenu` | 右键上下文菜单，支持嵌套子菜单                     |
+| `CountTo`     | 数字滚动动画组件                                   |
+| `DialogForm`  | 弹窗表单，内置提交状态、校验和重置流程             |
+| `DragVerify`  | 拖拽验证滑块                                       |
+| `DrawerForm`  | 抽屉表单，适合编辑和详情类业务流程                 |
+| `EmptyState`  | 空状态与异常态，基于 ElEmpty 封装                  |
+| `ProForm`     | 高级表单生成器，支持多种字段类型                   |
+| `ProTable`    | 配置驱动的表格，支持工具栏、列设置、密度切换与分页 |
+| `SearchBar`   | 搜索栏，支持展开/收起                              |
+| `SvgIcon`     | Iconify SVG 图标组件                               |
+| `TextScroll`  | 文字滚动公告组件                                   |
+| `Upload`      | 文件上传组件，支持拖拽、校验、进度和重试           |
 
 ## 样式
 
@@ -137,4 +141,4 @@ pnpm dev:play         # 启动 playground 预览
 
 ## 许可证
 
-[MIT](LICENSE)
+MIT

@@ -29,7 +29,7 @@ pnpm test                   # 通过 Turbo 运行 vitest
 
 # 针对单个包执行命令
 pnpm <cmd> --filter <package>  # 为指定包执行命令
-pnpm dev --filter @fireflymit/ui
+pnpm build --filter @fireflymit/ui
 ```
 
 ## 架构说明
@@ -51,7 +51,7 @@ fireflymit/
 │       ├── eslint-config/      # @fireflymit/eslint-config（antfu 风格，可对外发布）
 │       ├── typescript-config/  # @fireflymit/typescript-config（packages/ui 等通过 extends 引用）
 │       └── commitlint-config/  # @fireflymit/commitlint-config
-├── scripts/                    # 一次性维护脚本（rename-package、reset-trial）
+├── scripts/                    # 维护与生成脚本（rename-package、reset-trial、generate-component）
 └── turbo.json                  # Turborepo 流水线配置
 ```
 
@@ -60,7 +60,7 @@ fireflymit/
 - Vue 3 + TypeScript
 - Element Plus（UI 基础）
 - UnoCSS（原子化 CSS，由 `@fireflymit/uno-preset` 提供主题令牌）
-- Vitest（测试，测试位于 `ui` / `playground` / `scaffold`）
+- Vitest（测试，测试位于 `ui` / `hooks` / `utils` / `uno-preset` / `scaffold` 以及 `lint-configs/*`）
 - Vite（应用与 ui 构建）+ unbuild（库包构建）
 - Turborepo（任务编排）
 - VitePress（文档站）
@@ -81,20 +81,21 @@ fireflymit/
 ui ──> hooks, utils          （element-plus / vue / @vueuse/core 为 peerDependencies）
 scaffold                     独立 CLI
 *-config                     独立，通过 extends/require 消费
-apps/* ──> ui, hooks, utils, uno-preset
+apps/docs ──> ui
+apps/playground ──> ui, hooks
 ```
 
 **路径别名**（来自根 tsconfig.json）
 
 - `@ffm/*` → `packages/*`
 - `@ffm/ui/*` → `packages/ui/src/*`
-- `@fireflymit/ui`、`@fireflymit/hooks`、`@fireflymit/uno-preset`（及 `/*`）→ 对应包的 `src/`，便于在 monorepo 内直接引用源码
+- `@fireflymit/ui`、`@fireflymit/hooks`、`@fireflymit/utils`、`@fireflymit/uno-preset`（及 `/*`）→ 对应包的 `src/`，便于在 monorepo 内直接引用源码
 
 **关键约定**
 
-- 库包使用 `unbuild`；`@fireflymit/ui` 使用 `vite build` 输出 ESM
+- 库包使用 `unbuild` 输出 ESM（`emitCJS: false`）；`@fireflymit/ui` 使用 `vite build` 同时输出 ESM 与 CJS
 - 组件使用带 TypeScript 的 `.vue` SFC 格式
 - 团队 ESLint 规则统一维护在 `packages/lint-configs/eslint-config` 的 `teamRules`，新项目只需 `export default fireflymit()`，不要在项目内重复追加规则
 - 测试统一使用 vitest，放在包根 `__tests__/`（`packages/ui` 为 `src/__tests__/`）
-- Lint-staged 在 pre-commit 钩子上运行 ESLint
+- Lint-staged 在 pre-commit 钩子上运行 ESLint（`eslint --fix`）与 Stylelint（`stylelint --fix`）
 - 提交信息遵循 conventional commits（由 commitlint 校验）

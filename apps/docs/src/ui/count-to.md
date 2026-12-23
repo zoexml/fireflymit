@@ -20,18 +20,18 @@ title: CountTo 数字动画
 
 ## Props
 
-| 属性        | 类型                             | 默认值          | 说明                                            |
-| ----------- | -------------------------------- | --------------- | ----------------------------------------------- |
-| `target`    | `number`                         | `0`             | 目标数值                                        |
-| `duration`  | `number`                         | `2000`          | 动画时长（ms），会被限制在 100–60000 之间       |
-| `autoStart` | `boolean`                        | `true`          | `target` 变化时是否自动开始                     |
-| `decimals`  | `number`                         | `0`             | 小数位数，会被限制在 0–10 之间                  |
-| `decimal`   | `string`                         | `'.'`           | 小数点符号                                      |
-| `separator` | `string`                         | `''`            | 千分位分隔符                                    |
-| `prefix`    | `string`                         | `''`            | 前缀文本                                        |
-| `suffix`    | `string`                         | `''`            | 后缀文本                                        |
-| `easing`    | `keyof typeof TransitionPresets` | `'easeOutExpo'` | 缓动函数名（VueUse `TransitionPresets` 的 key） |
-| `disabled`  | `boolean`                        | `false`         | 禁用动画，直接显示目标值                        |
+| 属性        | 类型                             | 默认值          | 说明                                                         |
+| ----------- | -------------------------------- | --------------- | ------------------------------------------------------------ |
+| `target`    | `number`                         | `0`             | 目标数值                                                     |
+| `duration`  | `number`                         | `2000`          | 动画时长（ms），会被限制在 100–60000 之间                    |
+| `autoStart` | `boolean`                        | `true`          | `target` 变化时是否自动开始                                  |
+| `decimals`  | `number`                         | `0`             | 小数位数，会被限制在 0–10 之间                               |
+| `decimal`   | `string`                         | `'.'`           | 小数点符号                                                   |
+| `separator` | `string`                         | `''`            | 千分位分隔符                                                 |
+| `prefix`    | `string`                         | `''`            | 前缀文本                                                     |
+| `suffix`    | `string`                         | `''`            | 后缀文本                                                     |
+| `easing`    | `keyof typeof TransitionPresets` | `'easeOutExpo'` | 缓动函数名（VueUse `TransitionPresets` 的 key）              |
+| `disabled`  | `boolean`                        | `false`         | 禁用动画；禁用时不会启动动画，显示值保持当前值（初始为 `0`） |
 
 ## Events
 

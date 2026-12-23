@@ -4,13 +4,13 @@
 
 ## 技术方案
 
-使用 [unplugin-vue-router](https://github.com/posva/unplugin-vue-router) 实现 Nuxt 风格的文件路由，配合 [vite-plugin-vue-meta-layouts](https://github.com/nicola-lobello/vite-plugin-vue-meta-layouts) 管理布局。
+使用 Vue Router 5 内置的文件路由能力实现 Nuxt 风格的文件路由，配合 [vite-plugin-vue-meta-layouts](https://github.com/nicola-lobello/vite-plugin-vue-meta-layouts) 管理布局。
 
 ## 安装
 
 ```bash
-pnpm add -D unplugin-vue-router vite-plugin-vue-meta-layouts
 pnpm add vue-router
+pnpm add -D vite-plugin-vue-meta-layouts
 ```
 
 ## 配置
@@ -18,8 +18,8 @@ pnpm add vue-router
 ### 1. Vite 插件 (`vite.config.ts`)
 
 ```ts
-import VueRouter from 'unplugin-vue-router/vite'
 import MetaLayouts from 'vite-plugin-vue-meta-layouts'
+import VueRouter from 'vue-router/vite'
 
 export default defineConfig({
   plugins: [
@@ -39,7 +39,7 @@ export default defineConfig({
 
 ```ts
 import { setupLayouts } from 'virtual:meta-layouts'
-import { createRouter, createWebHistory } from 'vue-router/auto'
+import { createRouter, createWebHistory } from 'vue-router'
 import { routes } from 'vue-router/auto-routes'
 
 const router = createRouter({
@@ -133,7 +133,7 @@ createApp(App).use(router).mount('#app')
 
 ```ts
 // 自动生成的类型声明，提供路由名称和参数的类型检查
-import { useRouter } from 'vue-router/auto'
+import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
@@ -149,7 +149,7 @@ router.push({ name: '/user/[id]/edit', params: { id: '123' } })
 ```ts
 // vite.config.ts
 import AutoImport from 'unplugin-auto-import/vite'
-import { VueRouterAutoImports } from 'unplugin-vue-router'
+import { VueRouterAutoImports } from 'vue-router/unplugin'
 
 AutoImport({
   imports: [

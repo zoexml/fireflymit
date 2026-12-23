@@ -1,13 +1,13 @@
 # TODO
 
-> 最近更新：2026-12-03
+> 最近更新：2026-12-23
 
 ## 下一步优先级
 
 - [ ] **P1** 发布 `@fireflymit/typescript-config` / `@fireflymit/commitlint-config`（或模板内联），修复脚手架生成项目无法安装依赖的问题
-- [ ] **P1** 统一包治理：LICENSE、README、PR/issue 模板（现有 `pull_reuqest_template.md` 文件名拼写错误）、CODEOWNERS、SECURITY
+- [ ] **P1** 统一包治理：LICENSE、README、Issue 模板、CODEOWNERS、SECURITY
 - [ ] **P2** 测试深化：utils/hooks 边界输入、组件 props/事件、关键交互 E2E、视觉回归
-- [ ] **P2** 文档补全：Resolver 接入、主题变量、FAQ、CardBanner 演示页、发布通道说明
+- [ ] **P2** 文档补全：Resolver 接入、主题变量、FAQ、发布通道说明
 - [ ] **P3** 新业务组件：PageContainer、ImagePreview、CopyButton（EmptyState 已完成）
 
 ## 已完成
@@ -18,7 +18,7 @@
   - Deploy Docs：GitHub Pages 自动部署
 - [x] `@fireflymit/eslint-config` 公开发布（0.2.0），集中团队规则并启用未使用变量检查；smart-price 已接入
 - [x] 样式工具链统一：Stylelint 根配置（忽略规则单一来源）、pre-commit 与 CI 接入；移除独立 Prettier
-- [x] 测试基础设施：8 个包接入 vitest（76 个用例），CI 执行；`check-types` / `test` 自动先构建依赖
+- [x] 测试基础设施：8 个包接入 vitest（142 个用例），CI 执行；`check-types` / `test` 自动先构建依赖
 - [x] 文档站导航：Hooks / Utils 入口、组件文档置顶、相关链接精简
 - [x] UI 组件文档导航与组件总览页（`/ui/` 16 个组件页）
 - [x] 业务组件：EmptyState（基于 ElEmpty 封装；ProTable 空态默认接入）
@@ -54,16 +54,14 @@
   - [ ] `ImagePreview`：图片预览、缩放、旋转、列表切换
   - [ ] `CopyButton`：文本复制、反馈提示、禁用态
 - [ ] 已有组件能力补强
-  - [ ] `Avatar`：图片加载失败兜底、尺寸预设、形状配置
+  - [ ] `Avatar`：图片加载失败兜底
   - [ ] `Badge`：自定义颜色、图标插槽、点状/数字/文本模式
   - [ ] `Banner` / `CardBanner`：背景图、操作区插槽、关闭事件、响应式布局
-  - [ ] `ContextMenu`：键盘导航、禁用项、分组、右键定位边界修正
-  - [ ] `CountTo`：前后缀、精度、小数动画、手动开始/暂停
   - [ ] `DragVerify`：远程校验、失败重置、无障碍提示、移动端交互
   - [ ] `ProForm`：表单联动、异步 options、动态校验、分组、提交态
   - [ ] `SearchBar`：字段配置、默认值回填、重置事件、移动端折叠
   - [ ] `SvgIcon`：本地图标集合、尺寸/颜色继承、加载失败提示
-  - [ ] `TextScroll`：横向/纵向、暂停、速度配置、多条数据队列
+  - [ ] `TextScroll`：多条数据队列
 - [ ] 组件工程规范
   - [ ] 每个组件统一 `index.ts`、`*.types.ts`、文档页、演示页、测试文件结构（结构与文档 16/16 已统一；演示 15/16，组件级测试待补）
   - [ ] 统一组件、事件、插槽和 CSS 变量命名
@@ -102,7 +100,7 @@
   - [ ] CONTRIBUTING.md 贡献指南
 - [ ] 仓库治理
   - [ ] 统一包内 README、LICENSE、CHANGELOG、exports、files 字段（当前所有包缺 LICENSE）
-  - [ ] Issue 模板、修正 PR 模板文件名、CODEOWNERS
+  - [ ] Issue 模板、CODEOWNERS
   - [ ] 安全策略（SECURITY.md）与依赖更新策略文档
 - [ ] 向 `unplugin-vue-components` 提交 PR，内置 `FireflyMitResolver`
 
@@ -122,7 +120,6 @@
 
 ### 版本路线图
 
-- [ ] `0.1.x`：完善已有组件、Resolver、文档与基础测试（大部分已完成，待收尾）
-- [ ] `0.2.x`：新增 PageContainer、ImagePreview 等高频业务组件（EmptyState 已完成）
-- [ ] `0.3.x`：完善主题系统、暗色模式、UnoCSS preset 与视觉回归
+- [x] `0.1.x`–`0.3.x`：已完成组件库基础能力、EmptyState、主题系统、UnoCSS preset 与文档站点（`@fireflymit/ui` 当前版本 0.3.0）
+- [ ] 后续 `0.x`：新增 PageContainer、ImagePreview 等高频率业务组件，补齐视觉回归与交互测试
 - [ ] `1.0.0`：稳定 API、补齐文档、明确兼容性与迁移策略

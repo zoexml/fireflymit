@@ -7,7 +7,7 @@ title: Hooks
 `@fireflymit/hooks` 提供了 Vue 3 组合式函数（Composables），可直接从 `@fireflymit/ui` 导入使用。
 
 ::: tip 安装与使用
-Hooks 已包含在 `@fireflymit/ui` 中，详见 [Installation](/tools/Get%20Start/installation)。
+Hooks 已包含在 `@fireflymit/ui` 中，详见 [Installation](/tools/start/installation)。
 :::
 
 ## useLockScroll

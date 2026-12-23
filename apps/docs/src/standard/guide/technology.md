@@ -1,23 +1,23 @@
 ### 前端框架
 
-`Vue 2.X`
+`Vue 3 + TypeScript`
 
-### 小程序框架
+### PC 端 UI 组件库
 
-`原生`
+`Element Plus`
 
-### PC端UI组件库
+### CSS 预处理器与原子化
 
-`Element UI`
+`Sass (SCSS)`、`UnoCSS`
 
-### 移动端UI组件库
+### 构建与工程化
 
-`Mint-ui`
+`Vite`、`unbuild`、`pnpm`、`Turborepo`
 
-### CSS预处理器
+### 文档站
 
-`Stylus`
+`VitePress`
 
-## 服务器渲染
+## 服务端渲染
 
-`Nuxt.js`, `NodeJs`
+文档站使用 `VitePress` 静态生成（SSG）。

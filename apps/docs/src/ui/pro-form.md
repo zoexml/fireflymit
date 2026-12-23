@@ -4,7 +4,7 @@ title: ProForm 表单
 
 # ProForm 表单
 
-配置驱动的表单：通过 `items` 描述字段，内置栅格布局、查询 / 重置按钮与空值清洗。
+配置驱动的表单：通过 `items` 描述字段，内置栅格布局、提交 / 重置按钮与空值清洗。
 
 ## 基础用法
 
@@ -26,21 +26,21 @@ title: ProForm 表单
 
 ## Props
 
-| 属性              | 类型                             | 默认值    | 说明                                       |
-| ----------------- | -------------------------------- | --------- | ------------------------------------------ |
-| `items`           | `FormItem[]`                     | `[]`      | 表单项配置数组                             |
-| `span`            | `number`                         | `6`       | 每列宽度（基于 24 栅格）                   |
-| `gutter`          | `number`                         | `12`      | 栅格间距                                   |
-| `labelPosition`   | `'left' \| 'right' \| 'top'`     | `'right'` | 表单域标签的位置                           |
-| `labelWidth`      | `string \| number`               | `'70px'`  | 标签宽度                                   |
-| `buttonLeftLimit` | `number`                         | `2`       | 表单项数量小于等于该值时，操作按钮靠左对齐 |
-| `showReset`       | `boolean`                        | `true`    | 是否显示重置按钮                           |
-| `showSubmit`      | `boolean`                        | `true`    | 是否显示提交按钮                           |
-| `disabledSubmit`  | `boolean`                        | `false`   | 是否禁用提交按钮                           |
-| `sanitizeOutput`  | `Partial<SanitizeOutputOptions>` | `{}`      | 提交前清洗空值的规则                       |
-| `resetText`       | `string`                         | `'重置'`  | 重置按钮文本                               |
-| `submitText`      | `string`                         | `'提交'`  | 提交按钮文本                               |
-| `v-model`         | `Record<string, any>`            | `{}`      | 表单数据，双向绑定                         |
+| 属性              | 类型                             | 默认值    | 说明                                                                            |
+| ----------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------- |
+| `items`           | `FormItem[]`                     | `[]`      | 表单项配置数组                                                                  |
+| `span`            | `number`                         | `6`       | `lg` / `xl` 下每列宽度（基于 24 栅格；`xs` 固定 24、`sm` 固定 12、`md` 固定 8） |
+| `gutter`          | `number`                         | `12`      | 栅格间距                                                                        |
+| `labelPosition`   | `'left' \| 'right' \| 'top'`     | `'right'` | 表单域标签的位置                                                                |
+| `labelWidth`      | `string \| number`               | `'70px'`  | 标签宽度                                                                        |
+| `buttonLeftLimit` | `number`                         | `2`       | 可见（非 `hidden`）表单项数量小于等于该值时，操作按钮靠左对齐；移动端固定靠右   |
+| `showReset`       | `boolean`                        | `true`    | 是否显示重置按钮                                                                |
+| `showSubmit`      | `boolean`                        | `true`    | 是否显示提交按钮                                                                |
+| `disabledSubmit`  | `boolean`                        | `false`   | 是否禁用提交按钮                                                                |
+| `sanitizeOutput`  | `Partial<SanitizeOutputOptions>` | `{}`      | 提交前清洗空值的规则                                                            |
+| `resetText`       | `string`                         | `'重置'`  | 重置按钮文本                                                                    |
+| `submitText`      | `string`                         | `'提交'`  | 提交按钮文本                                                                    |
+| `v-model`         | `Record<string, any>`            | `{}`      | 表单数据，双向绑定                                                              |
 
 ### FormItem
 
@@ -52,7 +52,7 @@ title: ProForm 表单
 | `type`        | `ComponentMapKey \| string`                | 内置控件类型，如 `input`、`select`、`number`、`switch`、`radiogroup`、`date`、`cascader` 等 |
 | `render`      | `(() => VNode) \| Component`               | 自定义渲染，优先级高于 `type`                                                               |
 | `hidden`      | `boolean`                                  | 是否隐藏该表单项                                                                            |
-| `span`        | `number`                                   | 单项列宽，覆盖 `span`                                                                       |
+| `span`        | `number`                                   | `lg` / `xl` 下的单项列宽，覆盖 `span`                                                       |
 | `options`     | `Record<string, any>`                      | `select` / `radiogroup` / `checkboxgroup` 的选项                                            |
 | `props`       | `Record<string, any>`                      | 透传给控件组件的属性                                                                        |
 | `slots`       | `Record<string, (() => any) \| undefined>` | 透传给控件组件的插槽                                                                        |
@@ -67,7 +67,7 @@ title: ProForm 表单
 | 事件     | 参数                            | 说明                                               |
 | -------- | ------------------------------- | -------------------------------------------------- |
 | `submit` | `(values: Record<string, any>)` | 点击提交按钮时触发，参数已按 `sanitizeOutput` 清洗 |
-| `reset`  | —                               | 点击重置按钮时触发，表单与 `v-model` 同步清空      |
+| `reset`  | —                               | 点击重置按钮时触发，表单与 `v-model` 恢复为初始值  |
 
 ## Slots
 

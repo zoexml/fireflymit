@@ -3,6 +3,7 @@ import {
   chunk,
   getPasswordStrength,
   PasswordStrength,
+  randomColor,
   trimSpaces,
   unique,
   validateEmail,
@@ -24,6 +25,12 @@ describe('utils', () => {
 
   it('chunks arrays', () => {
     expect(chunk([1, 2, 3], 2)).toEqual([[1, 2], [3]])
+  })
+
+  it('generates six-digit hex colors', () => {
+    for (let i = 0; i < 100; i++) {
+      expect(randomColor()).toMatch(/^#[0-9a-f]{6}$/)
+    }
   })
 
   it('validates emails', () => {

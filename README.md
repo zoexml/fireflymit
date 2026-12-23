@@ -59,7 +59,7 @@ fireflymit/
 ├── apps/
 │   ├── playground/                # 开发测试环境 (Vue 3 应用)
 │   └── docs/                      # VitePress 文档站点
-├── scripts/                       # 构建脚本
+├── scripts/                       # 维护与生成脚本
 ├── turbo.json                     # Turborepo 流水线配置
 ├── pnpm-workspace.yaml            # Workspace 配置
 └── tsconfig.json                  # 根 TypeScript 配置
@@ -78,8 +78,10 @@ fireflymit/
 
 ```bash
 pnpm add @fireflymit/ui
-pnpm add element-plus
+pnpm add element-plus @vueuse/core
 ```
+
+> `@fireflymit/ui` 的 peerDependencies 需要 Vue 3、Element Plus 与 `@vueuse/core`。
 
 #### 全局注册
 
@@ -101,7 +103,7 @@ app.use(FireflyUI)
 ```ts
 // 或直接从 UI 包导入
 import { copyToClipboard, randomString } from '@fireflymit/ui'
-import { /* array, date, dom, string, tools */ } from '@fireflymit/utils'
+import { camelToKebab, chunk, unique } from '@fireflymit/utils'
 ```
 
 ### @fireflymit/hooks
@@ -156,8 +158,8 @@ pnpm add <package> -D --filter @fireflymit/utils
 ### 包间依赖
 
 ```bash
-# 安装 workspace 内的包（递归安装依赖）
-pnpm install <package> -r --filter <selector>
+# 为指定 workspace 包安装其他包（例如给 playground 添加 @fireflymit/ui）
+pnpm add @fireflymit/ui@workspace:* --filter playground
 
 # 在 package.json 中引用 workspace 包
 "dependencies": { "@fireflymit/ui": "workspace:*" }
@@ -166,7 +168,7 @@ pnpm install <package> -r --filter <selector>
 ### 运行单个 package 的脚本
 
 ```bash
-pnpm dev --filter @fireflymit/ui
+pnpm dev --filter playground
 pnpm build --filter @fireflymit/utils
 ```
 
@@ -174,7 +176,7 @@ pnpm build --filter @fireflymit/utils
 
 ```bash
 pnpm deps:check               # 检查过期依赖
-pnpm deps:update              # 交互式更新依赖
+pnpm deps:update              # 将所有包依赖升级到最新版本（含跨 major）
 ```
 
 ## 版本发布
@@ -189,11 +191,10 @@ pnpm changeset:add            # 创建变更描述
 
 ## 项目打包格式说明
 
-| 格式 | 说明                                     |
-| ---- | ---------------------------------------- |
-| ESM  | `import / export` 现代模块标准，推荐格式 |
-| CJS  | CommonJS，Node.js 兼容格式               |
-| IIFE | 自执行函数，通过 `<script>` 标签引入     |
+| 格式 | 说明                                                     |
+| ---- | -------------------------------------------------------- |
+| ESM  | `import / export` 现代模块标准，推荐格式；所有库包均输出 |
+| CJS  | CommonJS，Node.js 兼容格式；当前仅 `@fireflymit/ui` 输出 |
 
 ## 有用链接
 

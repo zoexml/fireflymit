@@ -45,10 +45,10 @@ features:
     link: /tools/utils/
   - icon: 📦
     title: 一站安装
-    details: 只需安装 @fireflymit/ui，即可使用所有组件、指令、Hooks 和工具函数。
+    details: 安装 @fireflymit/ui 及其 peer 依赖（Element Plus、@vueuse/core），即可使用所有组件、指令、Hooks 和工具函数。
   - icon: 🛠️
     title: TypeScript 支持
-    details: 完整的类型声明，基于 Vite + Rolldown 构建，ESM + CJS 双格式输出。
+    details: 完整的类型声明，基于 Vite + Rolldown 构建；@fireflymit/ui 输出 ESM + CJS，其余库包输出 ESM。
   - icon: 📋
     title: 项目管理
     details: 仓库结构、技术栈、默认端口与文档站部署。

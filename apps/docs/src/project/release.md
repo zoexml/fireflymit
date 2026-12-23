@@ -86,7 +86,7 @@ CI 发布带 provenance 签名，npm 会校验包元数据与 GitHub 来源一�
 - 缺失或地址不一致会报 `E422 ... Error verifying sigstore provenance bundle`
 - monorepo 子包建议同时填写 `directory`
 
-另外，**发布路径上不要依赖构建产物**：配置类包直接发布 ESM 源文件（参考 `@fireflymit/eslint-config`、`@fireflymit/commitlint-config`）。版本 PR 的提交会触发 pre-commit / commit-msg 钩子，若钩子引用的包需要先构建，CI 会失败。
+另外，**发布路径上不要依赖构建产物**：配置类包直接发布 ESM 源文件（参考 `@fireflymit/eslint-config`；`@fireflymit/commitlint-config` 当前为 private，不发布）。版本 PR 的提交会触发 pre-commit / commit-msg 钩子，若钩子引用的包需要先构建，CI 会失败。
 
 ## 常见错误对照
 

@@ -22,10 +22,10 @@ npm install @fireflymit/ui
 
 :::
 
-配合 Element Plus 使用：
+`@fireflymit/ui` 的 peerDependencies 还需要 Element Plus 与 `@vueuse/core`（Vue 3 通常已在项目中）：
 
 ```bash
-pnpm add element-plus
+pnpm add element-plus @vueuse/core
 ```
 
 ### @fireflymit/hooks（按需）

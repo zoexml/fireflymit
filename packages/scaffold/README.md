@@ -16,7 +16,7 @@ pnpm --filter @fireflymit/scaffold firefly --help
 pnpm --filter @fireflymit/scaffold exec firefly --help
 ```
 
-如果要从外部项目调用（不推荐目前，bin 入口直接走源码），需要先 build。
+外部项目目前不推荐直接调用（bin 入口直接执行 `src/` 源码，无单独构建步骤）。
 
 ## 命令
 
@@ -126,11 +126,13 @@ packages/scaffold/
 │       ├── errors.js       # 共享错误类
 │       └── templates.js    # 模板渲染
 ├── templates/
-│   ├── vue-monorepo/       # 9 个 .tpl 文件
-│   ├── node-lib/           # 5 个 .tpl 文件
-│   └── basic/              # 3 个 .tpl 文件
+│   ├── vue-monorepo/       # 8 个 .tpl 文件
+│   ├── node-lib/           # 4 个 .tpl 文件
+│   └── basic/              # 2 个 .tpl 文件
 └── __tests__/
     ├── templates.test.js   # 渲染器单元测试
     ├── presets.test.js     # preset 注册表测试
-    └── apply.test.js       # 端到端 apply 测试
+    ├── apply.test.js       # 端到端 apply 测试
+    ├── apply-command.test.js
+    └── init.test.js
 ```

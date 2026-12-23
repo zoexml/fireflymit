@@ -7,7 +7,7 @@ title: directives
 `@fireflymit/ui` 内置了一系列 Vue 3 自定义指令，可直接在模板中使用。
 
 ::: tip 安装与使用
-指令已包含在 `@fireflymit/ui` 中，详见 [Installation](/tools/Get%20Start/installation)。
+指令已包含在 `@fireflymit/ui` 中，详见 [Installation](/tools/start/installation)。
 :::
 
 ## v-copy

@@ -22,12 +22,12 @@ fireflymit 是一个 pnpm Monorepo：对外发布物料（UI 组件、Hooks、�
 | `apps/docs`               | `docs`                                              | VitePress 文档站（`base: /fireflymit/`）                     |
 | `scripts/`                | —                                                   | 仓库维护脚本                                                 |
 
-工作区定义在 `pnpm-workspace.yaml`（`packages/**`、`apps/*`）；任务编排在 `turbo.json`（`build`、`lint`、`check-types`、`dev`、`test`、`release`）。
+工作区定义在 `pnpm-workspace.yaml`（`packages/*`、`packages/lint-configs/*`、`apps/*`）；任务编排在 `turbo.json`（`build`、`lint`、`check-types`、`dev`、`test`、`release`）。
 
 ## 技术栈
 
 - Vue 3 + TypeScript
-- Vite（根依赖 `vite ^8.0.0`）
+- Vite（根依赖 `vite ^8.4.1`）
 - Element Plus + UnoCSS
 - Vitest
 - pnpm（`packageManager: pnpm@10.33.0`）+ Turborepo
@@ -35,18 +35,18 @@ fireflymit 是一个 pnpm Monorepo：对外发布物料（UI 组件、Hooks、�
 
 ## 默认端口
 
-| 应用                         | 启动命令        | 端口 / 地址                                 | 依据                                                  |
-| ---------------------------- | --------------- | ------------------------------------------- | ----------------------------------------------------- |
-| 文档站 `apps/docs`           | `pnpm dev:docs` | 仓库未显式配置端口（VitePress 默认 `5173`） | `apps/docs` 无端口配置                                |
-| playground `apps/playground` | `pnpm dev:play` | 仓库未显式配置端口（Vite 默认 `5173`）      | `apps/playground/vite.config.ts` 未设置 `server.port` |
+| 应用                         | 启动命令        | 端口 / 地址                                 | 依据                                                    |
+| ---------------------------- | --------------- | ------------------------------------------- | ------------------------------------------------------- |
+| 文档站 `apps/docs`           | `pnpm dev:docs` | 仓库未显式配置端口（VitePress 默认 `5173`） | `apps/docs` 无端口配置                                  |
+| playground `apps/playground` | `pnpm dev:play` | `4444`                                      | `apps/playground/vite.config.ts` 的 `server.port: 4444` |
 
-::: warning 端口冲突
-`pnpm dev` 由 Turbo 同时运行各包的 `dev` 脚本。文档站与 playground 都落在 Vite 默认的 `5173`，同时启动会冲突，建议单独启动需要的应用。
+::: tip 开发端口
+`pnpm dev` 由 Turbo 同时运行各包的 `dev` 脚本。文档站使用 VitePress 默认端口 `5173`，playground 使用 `4444`，同时启动不会冲突。
 :::
 
 ## 文档站
 
-- 框架：VitePress 1.6.3（根 `devDependencies`）
+- 框架：VitePress ^1.6.4（根 `devDependencies`）
 - 源码目录：`apps/docs/src`（`srcDir: 'src'`）
 - 构建产物：`apps/docs/.vitepress/dist`
 - 站点基础路径：`base: '/fireflymit/'`
